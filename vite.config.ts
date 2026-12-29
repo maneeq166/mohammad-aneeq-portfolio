@@ -1,9 +1,20 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import {defineConfig} from 'vite';
+import {generateSeoPages} from './scripts/generate-seo.mjs';
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'portfolio-seo',
+      apply: 'build',
+      async writeBundle(options) {
+        if (options.dir) await generateSeoPages(options.dir);
+      },
+    },
+  ],
   build: {
     sourcemap: false,
     minify: 'esbuild',

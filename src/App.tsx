@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { CustomCursor } from './components/CustomCursor';
 import { ArrowUp } from 'lucide-react';
+import { getPageSeo } from './seo.mjs';
 
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
@@ -27,6 +28,31 @@ const PageLoader = () => (
     </div>
   </div>
 );
+
+// Keep head metadata consistent during client-side navigation.
+function PageMetadata() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const page = getPageSeo(pathname);
+    if (!page) return;
+    document.title = page.title;
+    const fields = [
+      ['meta[name="description"]', page.description],
+      ['meta[property="og:title"]', page.title],
+      ['meta[property="og:description"]', page.socialDescription],
+      ['meta[property="og:url"]', page.url],
+      ['meta[name="twitter:title"]', page.title],
+      ['meta[name="twitter:description"]', page.socialDescription],
+    ];
+    for (const [selector, value] of fields) {
+      document.querySelector(selector)?.setAttribute('content', value);
+    }
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', page.url);
+  }, [pathname]);
+
+  return null;
+}
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -107,6 +133,7 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <Router>
+      <PageMetadata />
       <ScrollHandler />
       <CustomCursor />
       <Navbar />

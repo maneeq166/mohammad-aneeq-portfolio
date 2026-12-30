@@ -8,6 +8,8 @@ This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/b1865378-529a-4b11-a48b-c1f50fb1c76f
 
+**Live portfolio:** [Mohammad Aneeq](https://mohammad-aneeq.netlify.app/)
+
 ## Run Locally
 
 **Prerequisites:**  Node.js

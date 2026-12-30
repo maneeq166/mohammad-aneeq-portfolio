@@ -4,12 +4,12 @@ export const SITE_URL = 'https://mohammad-aneeq.netlify.app';
 export const pages = {
   '/': {
     title: 'Mohammad Aneeq | Full-Stack Developer',
-    description: 'Full-stack developer building scalable web applications and backend systems. Explore projects, experience, and skills.',
+    description: 'Mohammad Aneeq, Full-Stack Developer and Software Engineering Intern at Unthinkable Solutions. Explore backend projects, technical skills and experience.',
     socialDescription: 'Full-stack developer building scalable web applications and backend systems.',
   },
-  '/projects': { title: 'Projects | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s full-stack and backend software development projects.' },
-  '/experience': { title: 'Experience | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s professional software engineering and freelance experience.' },
-  '/education': { title: 'Education | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s academic background at BITS Pilani and Jamia Millia Islamia.' },
+  '/projects': { title: 'Full-Stack & Backend Projects | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s projects: JamiaConnect, a scalable URL shortener, an e-commerce marketplace and the AI-powered PathPilot platform.' },
+  '/experience': { title: 'Software Engineering Experience | Mohammad Aneeq', description: 'Mohammad Aneeq’s software engineering internship at Unthinkable Solutions and freelance experience building backend and full-stack applications.' },
+  '/education': { title: 'Education | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s BTech studies at BITS Pilani and Diploma in Computer Engineering at Jamia Millia Islamia.' },
   '/activity': { title: 'Engineering Activity | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s GitHub contributions and engineering activity.' },
   '/media': { title: 'Media | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s favorite cinema and music.' },
   '/resume': { title: 'Resume | Mohammad Aneeq', description: 'View Mohammad Aneeq’s professional software engineering resume.' },

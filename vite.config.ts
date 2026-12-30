@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import {defineConfig} from 'vite';
 import {generateSeoPages} from './scripts/generate-seo.mjs';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     react(),
     tailwindcss(),
@@ -11,7 +11,7 @@ export default defineConfig({
       name: 'portfolio-seo',
       apply: 'build',
       async writeBundle(options) {
-        if (options.dir) await generateSeoPages(options.dir);
+        if (!isSsrBuild && options.dir) await generateSeoPages(options.dir);
       },
     },
   ],
@@ -21,7 +21,7 @@ export default defineConfig({
     cssMinify: true,
     rollupOptions: {
       output: {
-        manualChunks: {
+        manualChunks: isSsrBuild ? undefined : {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           motion: ['motion'],
           icons: ['lucide-react'],
@@ -32,4 +32,4 @@ export default defineConfig({
   server: {
     hmr: true,
   },
-});
+}));

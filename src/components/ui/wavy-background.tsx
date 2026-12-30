@@ -26,100 +26,114 @@ export const WavyBackground = memo(({
   fillContainer?: boolean;
   [key: string]: any;
 }) => {
-  const noise = createNoise3D();
-  let w: number,
-    h: number,
-    nt: number,
-    i: number,
-    x: number,
-    ctx: CanvasRenderingContext2D,
-    canvas: HTMLCanvasElement;
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationIdRef = useRef<number>(0);
-
-  const getSpeed = () => {
-    switch (speed) {
-      case "slow":
-        return 0.001;
-      case "fast":
-        return 0.002;
-      default:
-        return 0.001;
-    }
-  };
-
-  const resizeCanvas = () => {
-    if (!canvas || !ctx) return;
-
-    const width = fillContainer
-      ? containerRef.current?.clientWidth ?? window.innerWidth
-      : window.innerWidth;
-    const height = fillContainer
-      ? containerRef.current?.clientHeight ?? window.innerHeight
-      : window.innerHeight;
-
-    w = canvas.width = width;
-    h = canvas.height = height;
-    ctx.filter = `blur(${blur}px)`;
-  };
-
-  const init = () => {
-    canvas = canvasRef.current!;
-    ctx = canvas.getContext("2d")!;
-    resizeCanvas();
-    nt = 0;
-    render();
-  };
-
-  const waveColors = colors ?? [
-    "#38bdf8",
-    "#818cf8",
-    "#c084fc",
-    "#e879f9",
-    "#22d3ee",
-  ];
-  const drawWave = (n: number) => {
-    nt += getSpeed();
-    for (i = 0; i < n; i++) {
-      ctx.beginPath();
-      ctx.lineWidth = waveWidth || 50;
-      ctx.strokeStyle = waveColors[i % waveColors.length];
-      for (x = 0; x < w; x += 5) {
-        var y = noise(x / 800, 0.3 * i, nt) * 100;
-        ctx.lineTo(x, y + h * 0.5); // adjust for height, currently at 50% of the container
-      }
-      ctx.stroke();
-      ctx.closePath();
-    }
-  };
-
-  const render = () => {
-    ctx.fillStyle = backgroundFill || "black";
-    ctx.globalAlpha = waveOpacity || 0.5;
-    ctx.fillRect(0, 0, w, h);
-    drawWave(5);
-    animationIdRef.current = requestAnimationFrame(render);
-  };
 
   useEffect(() => {
-    init();
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !container || !ctx) return;
 
-    const handleResize = () => resizeCanvas();
+    const noise = createNoise3D();
+    const waveColors = colors ?? [
+      "#38bdf8", "#818cf8", "#c084fc", "#e879f9", "#22d3ee",
+    ];
+    // Preserve the original appearance at normal viewport sizes, while bounding
+    // backing-store memory when crawlers or huge viewports request giant canvases.
+    const maxCanvasDimension = 4096;
+    let w = 0;
+    let h = 0;
+    let nt = 0;
+    let animationId: number | null = null;
+    let inView = true;
+    let disposed = false;
+
+    const resizeCanvas = () => {
+      w = Math.max(1, fillContainer ? container.clientWidth : window.innerWidth);
+      h = Math.max(1, fillContainer ? container.clientHeight : window.innerHeight);
+      const scale = Math.min(1, maxCanvasDimension / Math.max(w, h));
+      const backingWidth = Math.max(1, Math.round(w * scale));
+      const backingHeight = Math.max(1, Math.round(h * scale));
+
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      if (canvas.width !== backingWidth || canvas.height !== backingHeight) {
+        canvas.width = backingWidth;
+        canvas.height = backingHeight;
+      }
+      ctx.setTransform(backingWidth / w, 0, 0, backingHeight / h, 0, 0);
+      ctx.filter = `blur(${blur * scale}px)`;
+    };
+
+    const shouldAnimate = () => !disposed && inView && !document.hidden;
+
+    const render = () => {
+      animationId = null;
+      if (!shouldAnimate()) return;
+
+      ctx.fillStyle = backgroundFill || "black";
+      ctx.globalAlpha = waveOpacity || 0.5;
+      ctx.fillRect(0, 0, w, h);
+      nt += speed === "fast" ? 0.002 : 0.001;
+      for (let i = 0; i < 5; i++) {
+        ctx.beginPath();
+        ctx.lineWidth = waveWidth || 50;
+        ctx.strokeStyle = waveColors[i % waveColors.length];
+        // On oversized logical canvases avoid more samples than the backing image needs.
+        const step = Math.max(5, w / maxCanvasDimension);
+        for (let x = 0; x < w; x += step) {
+          const y = noise(x / 800, 0.3 * i, nt) * 100;
+          ctx.lineTo(x, y + h * 0.5);
+        }
+        ctx.stroke();
+        ctx.closePath();
+      }
+
+      animationId = requestAnimationFrame(render);
+    };
+
+    const syncAnimation = () => {
+      if (shouldAnimate()) {
+        if (animationId === null) animationId = requestAnimationFrame(render);
+      } else if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    };
+
+    resizeCanvas();
+    // Start immediately, retaining the initial hero animation.
+    render();
+
+    const handleResize = () => {
+      resizeCanvas();
+      syncAnimation();
+    };
     window.addEventListener("resize", handleResize);
+    document.addEventListener("visibilitychange", syncAnimation);
+    const resizeObserver = fillContainer && typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(handleResize)
+      : undefined;
+    resizeObserver?.observe(container);
 
-    let resizeObserver: ResizeObserver | undefined;
-    if (fillContainer && containerRef.current) {
-      resizeObserver = new ResizeObserver(handleResize);
-      resizeObserver.observe(containerRef.current);
-    }
+    const visibilityObserver = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          syncAnimation();
+        })
+      : undefined;
+    visibilityObserver?.observe(container);
 
     return () => {
-      cancelAnimationFrame(animationIdRef.current);
+      disposed = true;
+      syncAnimation();
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", syncAnimation);
       resizeObserver?.disconnect();
+      visibilityObserver?.disconnect();
     };
-  }, [fillContainer, blur]);
+  }, [fillContainer, blur, colors, waveWidth, backgroundFill, speed, waveOpacity]);
 
   const [isSafari, setIsSafari] = useState(false);
   useEffect(() => {

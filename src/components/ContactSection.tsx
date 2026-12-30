@@ -1,7 +1,7 @@
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 import { Mail, Github, Linkedin } from 'lucide-react';
 
-export const ContactSection = memo(() => {
+export const ContactSection = memo(({ children }: { children?: ReactNode }) => {
   return (
     <footer id="contact" className="section-padding relative overflow-hidden border-t border-zinc-800/50">
       <div className="absolute bottom-0 right-0 w-[50%] h-[50%] bg-blue-500/5 blur-[150px] rounded-full pointer-events-none" />
@@ -51,6 +51,8 @@ export const ContactSection = memo(() => {
             </div>
           </div>
         </div>
+
+        {children}
 
         <div className="pt-12 border-t border-zinc-800/50 flex flex-col md:flex-row justify-between gap-8 text-[10px] font-mono uppercase tracking-[0.3em] text-zinc-600">
           <div className="flex gap-8">

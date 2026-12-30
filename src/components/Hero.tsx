@@ -109,7 +109,7 @@ export const Hero = memo(() => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
-              className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+              className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap"
             >
               <MagneticButton strength={0.35} maxDistance={48}>
                 <Link
@@ -129,7 +129,17 @@ export const Hero = memo(() => {
                   Explore Work
                 </a>
               </MagneticButton>
+
+              <MagneticButton strength={0.25} maxDistance={40}>
+                <Link
+                  to="/contact#consultation"
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-blue-500/50 bg-blue-500/5 px-5 py-2.5 text-sm font-medium text-blue-400 transition-colors hover:border-blue-400 hover:bg-blue-500/10 hover:text-blue-300"
+                >
+                  Discuss Your Project
+                </Link>
+              </MagneticButton>
             </motion.div>
+            <p className="mt-4 text-xs text-zinc-400">20-minute free consultation</p>
           </div>
 
           <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-zinc-700/30 rounded-tl-2xl" />

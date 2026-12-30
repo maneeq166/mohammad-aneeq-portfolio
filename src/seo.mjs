@@ -26,3 +26,57 @@ export function getPageSeo(pathname) {
     url: SITE_URL + (path === '/' ? '/' : path + '/'),
   };
 }
+
+
+// Use stable IDs to connect the personal profile, site and each canonical page.
+export function getStructuredData(pathname) {
+  const page = getPageSeo(pathname);
+  if (!page) return undefined;
+  const home = page.url === SITE_URL + '/';
+  const personId = SITE_URL + '/#person';
+  const siteId = SITE_URL + '/#website';
+  const pageId = page.url + '#webpage';
+  const person = {
+    '@type': 'Person',
+    '@id': personId,
+    name: 'Mohammad Aneeq',
+    url: SITE_URL + '/',
+    ...(home ? {
+      description: 'Full-stack developer building scalable web applications and backend systems.',
+      jobTitle: ['Full-Stack Developer', 'Software Engineering Intern'],
+      worksFor: { '@type': 'Organization', name: 'Unthinkable Solutions' },
+      affiliation: { '@type': 'EducationalOrganization', name: 'BITS Pilani' },
+      alumniOf: { '@type': 'EducationalOrganization', name: 'Jamia Millia Islamia' },
+      knowsAbout: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'React', 'Node.js', 'Express', 'Next.js', 'FastAPI', 'Git', 'Docker', 'Linux', 'PostgreSQL', 'Redis', 'MongoDB'],
+      sameAs: [
+        'https://github.com/maneeq166',
+        'https://linkedin.com/in/mohammad-aneeq',
+      ],
+      mainEntityOfPage: { '@id': pageId },
+    } : {}),
+  };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      person,
+      {
+        '@type': 'WebSite',
+        '@id': siteId,
+        name: 'Mohammad Aneeq',
+        url: SITE_URL + '/',
+        inLanguage: 'en',
+        about: { '@id': personId },
+      },
+      {
+        '@type': home ? 'ProfilePage' : 'WebPage',
+        '@id': pageId,
+        url: page.url,
+        name: page.title,
+        description: page.description,
+        inLanguage: 'en',
+        isPartOf: { '@id': siteId },
+        ...(home ? { mainEntity: { '@id': personId } } : { about: { '@id': personId } }),
+      },
+    ],
+  };
+}

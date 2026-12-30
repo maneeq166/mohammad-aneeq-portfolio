@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { pages, SITE_URL, getPageSeo } from '../src/seo.mjs';
+import { pages, SITE_URL, getPageSeo, getStructuredData } from '../src/seo.mjs';
 
 const escapeHtml = (value) => value.replace(/&/g, '&amp;')
   .replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -13,7 +13,6 @@ function replaceRequired(html, pattern, replacement) {
 export async function generateSeoPages(outDir) {
   const template = await readFile(join(outDir, 'index.html'), 'utf8');
   for (const path of Object.keys(pages)) {
-    if (path === '/') continue;
     const { title, description, socialDescription, url } = getPageSeo(path);
     let html = replaceRequired(template, /<title>[^<]*<\/title>/, '<title>' + escapeHtml(title) + '</title>');
     const fields = [
@@ -29,6 +28,8 @@ export async function generateSeoPages(outDir) {
       html = replaceRequired(html, pattern, '<meta ' + attribute + '="' + key + '" content="' + escapeHtml(value) + '" />');
     }
     html = replaceRequired(html, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, '<link rel="canonical" href="' + url + '" />');
+    html = replaceRequired(html, /<script type="application\/ld\+json" id="structured-data">[\s\S]*?<\/script>/,
+      '<script type="application/ld+json" id="structured-data">' + JSON.stringify(getStructuredData(path)).replace(/</g, '\\u003c') + '</script>');
     const dir = join(outDir, path.slice(1));
     await mkdir(dir, { recursive: true });
     await writeFile(join(dir, 'index.html'), html);

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { CustomCursor } from './components/CustomCursor';
 import { ArrowUp } from 'lucide-react';
-import { getPageSeo } from './seo.mjs';
+import { getPageSeo, getStructuredData } from './seo.mjs';
 
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
@@ -49,6 +49,8 @@ function PageMetadata() {
       document.querySelector(selector)?.setAttribute('content', value);
     }
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', page.url);
+    const structuredData = document.getElementById('structured-data');
+    if (structuredData) structuredData.textContent = JSON.stringify(getStructuredData(pathname));
   }, [pathname]);
 
   return null;

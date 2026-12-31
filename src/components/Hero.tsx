@@ -1,5 +1,5 @@
 import { memo, useRef, type MouseEvent } from "react";
-import { motion, useTransform, useMotionValue, useSpring } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform, useMotionValue, useSpring } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { WavyBackground } from "./ui/wavy-background";
@@ -11,6 +11,10 @@ const WAVE_COLORS = ["#3b82f6", "#60a5fa", "#2563eb", "#93c5fd", "#1d4ed8"];
 
 export const Hero = memo(() => {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const { scrollY } = useScroll();
+  const hintOpacity = useTransform(scrollY, y => y > 0 ? 0 : 1);
+  const reduceMotion = useReducedMotion();
 
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
@@ -131,15 +135,21 @@ export const Hero = memo(() => {
       </div>
 
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="hero-scroll absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-4 text-center sm:flex"
+        aria-hidden="true"
+        style={{ opacity: hintOpacity }}
+        className="hero-scroll pointer-events-none absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 text-center transition-opacity duration-150 sm:block"
       >
-        <div className="h-12 w-px bg-linear-to-b from-zinc-800 to-transparent" />
-        <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
-          Scroll to explore
-        </span>
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={reduceMotion ? { duration: 0 } : { delay: 1.5, duration: 1 }}
+          className="flex flex-col items-center gap-4"
+        >
+          <div className="h-12 w-px bg-linear-to-b from-zinc-800 to-transparent" />
+          <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
+            Scroll to explore
+          </span>
+        </motion.div>
       </motion.div>
     </section>
   );

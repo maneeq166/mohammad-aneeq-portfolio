@@ -87,7 +87,6 @@ a.glass-card:is(:hover, :focus-visible) {
 
 .hero-frame {
   border-color: var(--panel-edge);
-  background: radial-gradient(ellipse 62% 70% at center, #030916cf, #05091980 54%, transparent 90%);
 }
 
 .hero-pattern {

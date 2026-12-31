@@ -6,7 +6,7 @@ import { WavyBackground } from "./ui/wavy-background";
 import { MagneticButton } from "./ui/magnetic-button";
 
 const WAVE_COLORS = ["#3b82f6", "#60a5fa", "#2563eb", "#93c5fd", "#1d4ed8"];
-const WAVE_GRADIENT = `linear-gradient(125deg, ${WAVE_COLORS.join(", ")})`;
+
 
 
 export const Hero = memo(() => {
@@ -60,7 +60,7 @@ export const Hero = memo(() => {
           className="absolute left-1/2 top-1/2 w-[800px] h-[800px] bg-blue-500/5 blur-[160px] rounded-full"
         />
 
-        <div className="absolute inset-0 opacity-[0.02] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:80px_80px]" />
+        <div className="hero-pattern absolute inset-0" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl">
@@ -68,19 +68,15 @@ export const Hero = memo(() => {
           initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
-          className="group relative overflow-hidden rounded-2xl border border-zinc-800/50 px-5 py-12 transition-colors duration-700 hover:border-zinc-700/80 sm:px-10 sm:py-16 md:px-16 md:py-20 lg:px-24 lg:py-24"
+          className="hero-frame group relative overflow-hidden rounded-2xl border border-zinc-800/50 px-5 py-12 transition-colors duration-700 hover:border-zinc-700/80 sm:px-10 sm:py-16 md:px-16 md:py-20 lg:px-24 lg:py-24"
         >
           <div className="flex flex-col items-center text-center">
             <div className="space-y-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-blue-400/80">
-                {/* Portfolio / Software Engineering */}
-              </p>
-              <h1 className="font-serif text-5xl font-light italic leading-[1.05] tracking-tight text-zinc-100 sm:text-6xl md:text-7xl lg:text-8xl">
-                Mohammad Aneeq
+              <h1 className="font-serif text-[clamp(2.05rem,10.5vw,3rem)] font-light italic leading-[1.05] tracking-tight text-zinc-100 sm:text-6xl md:text-7xl lg:text-8xl">
+                Mohammad Aneeq{' '}
                 <motion.span
-                  className="hero-wave-text mt-3 block bg-clip-text font-instrument-serif text-4xl font-normal not-italic tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl"
+                  className="hero-wave-text mt-3 block bg-clip-text font-instrument-serif text-[clamp(1.9rem,9vw,2.25rem)] font-normal not-italic tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl"
                   style={{
-                    backgroundImage: WAVE_GRADIENT,
                     x: waveTextX,
                     y: waveTextY,
                   }}
@@ -94,7 +90,7 @@ export const Hero = memo(() => {
               initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="mx-auto mt-8 max-w-2xl text-base font-light leading-relaxed text-zinc-300 md:text-lg"
+              className="mx-auto mt-8 max-w-2xl text-balance text-base font-light leading-relaxed text-zinc-200 md:text-lg"
             >
               I build backend systems, full-stack applications and AI-powered solutions.
             </motion.p>
@@ -109,7 +105,7 @@ export const Hero = memo(() => {
                 <MagneticButton strength={0.35} maxDistance={48}>
                   <Link
                     to="/contact#enquiry"
-                    className="inline-flex min-h-11 w-52 items-center justify-center gap-2 rounded-xl bg-linear-to-b from-blue-600 to-blue-700 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/20 ring-inset transition-transform duration-150 active:scale-[0.98] sm:w-auto"
+                    className="inline-flex min-h-11 w-52 items-center justify-center gap-2 rounded-xl primary-action bg-linear-to-b from-blue-600 to-blue-700 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/20 ring-inset transition-transform duration-150 active:scale-[0.98] sm:w-auto"
                   >
                     Discuss Your Project
                     <ArrowRight className="h-4 w-4" />
@@ -119,7 +115,7 @@ export const Hero = memo(() => {
               <MagneticButton strength={0.25} maxDistance={40}>
                 <Link
                   to="/resume"
-                  className="inline-flex min-h-11 w-52 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/60 px-5 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100 sm:w-auto"
+                  className="inline-flex min-h-11 w-52 items-center justify-center rounded-xl border border-blue-300/25 bg-zinc-950/80 px-5 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100 sm:w-auto"
                 >
                   View Resume
                 </Link>
@@ -127,10 +123,10 @@ export const Hero = memo(() => {
             </motion.div>
           </div>
 
-          <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-zinc-700/30 rounded-tl-2xl" />
-          <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-zinc-700/30 rounded-tr-2xl" />
-          <div className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-zinc-700/30 rounded-bl-2xl" />
-          <div className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-zinc-700/30 rounded-br-2xl" />
+          <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-blue-300/40 rounded-tl-2xl" />
+          <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-blue-300/40 rounded-tr-2xl" />
+          <div className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-blue-300/40 rounded-bl-2xl" />
+          <div className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-blue-300/40 rounded-br-2xl" />
         </motion.div>
       </div>
 
@@ -138,7 +134,7 @@ export const Hero = memo(() => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-4 text-center sm:flex"
+        className="hero-scroll absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-4 text-center sm:flex"
       >
         <div className="h-12 w-px bg-linear-to-b from-zinc-800 to-transparent" />
         <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">

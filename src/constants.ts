@@ -46,9 +46,9 @@ export const PROJECTS: Project[] = [
   {
     id: "document-summary-chat-assistant",
     title: "Document Summary and Chat Assistant",
-    description: "AI-powered document summarization and conversational question answering using RAG.",
-    longDescription: "A document assistant that accepts PDFs, DOCX files and images, extracts content, generates summaries and allows users to ask questions about uploaded documents.",
-    summary: "A Python and FastAPI application combining document processing, summarization and document-grounded conversational retrieval.",
+    description: "Summarises documents and answers questions about their contents.",
+    longDescription: "Users can upload a PDF, Word document or image, review a summary and ask follow-up questions about the text.",
+    summary: "The assistant retrieves relevant passages from the uploaded document before generating each answer.",
     tags: ["Python", "FastAPI", "LangChain", "FAISS", "SQLite", "Streamlit"],
     image: documentSummaryImg,
     github: "https://github.com/maneeq166/document-summary-chat-assistant",
@@ -64,9 +64,9 @@ export const PROJECTS: Project[] = [
   {
     id: "retail-support-agent",
     title: "Retail Support Agent",
-    description: "A stateful AI agent for retail support, combining knowledge retrieval and operational tools.",
-    longDescription: "A technical assessment project exploring how an AI agent can answer retail support questions using product and policy knowledge and operational lookups.",
-    summary: "A stateful retail support agent that combines retrieval with MCP tools for grounded support responses.",
+    description: "Looks up orders, shipments and policies to answer customer questions.",
+    longDescription: "I built this retail support agent as a technical assessment. It answers questions about products and store policies and can check orders and shipments.",
+    summary: "The agent combines document search with MCP tools for order and shipment lookups.",
     tags: ["Python", "FastAPI", "BM25", "MCP", "RAG", "Vector Search"],
     image: retailSupportImg,
     imageAlt: "High-level retail architecture: user question enters the agent, which uses knowledge retrieval and operational tools to produce a grounded response.",
@@ -81,9 +81,9 @@ export const PROJECTS: Project[] = [
   {
     id: "jamia-connect",
     title: "JamiaConnect",
-    description: "An all-in-one campus community platform for Jamia Millia Islamia students.",
-    longDescription: "JamiaConnect is a comprehensive social and informational hub built from scratch to serve the student community at JMI. It integrates communication tools with academic resources.",
-    summary: "A full-stack MERN platform for JMI students with real-time chat, blogging, notice board, and academic resource sharing.",
+    description: "Campus messaging, notices and academic resources for JMI students.",
+    longDescription: "JamiaConnect gives students at Jamia Millia Islamia a single place to exchange messages, publish posts and share study materials.",
+    summary: "Students can browse notices and past examination papers alongside private conversations.",
     tags: ["MongoDB", "Express", "React", "Node.js", "Cloudinary", "Socket.io"],
     image: jamiaConnectImg,
     demo: "https://jamia-connect.vercel.app/",
@@ -101,9 +101,9 @@ export const PROJECTS: Project[] = [
   {
     id: "handicraft-ecommerce",
     title: "Handicraft E-commerce",
-    description: "A full-stack marketplace for artisanal products.",
-    longDescription: "A complete e-commerce solution featuring product management, secure payments, and a refined shopping experience.",
-    summary: "A full-stack artisanal marketplace with role-based access, payment gateway integration, and dynamic product filtering built on Next.js.",
+    description: "An online marketplace for handcrafted products.",
+    longDescription: "Customers can filter handcrafted products and pay through Razorpay. Administrators manage the product catalogue.",
+    summary: "Role-based access separates customer purchases from catalogue management.",
     tags: ["Next.js", "Node.js", "Express", "MongoDB", "Razorpay", "Cloudinary", "Swagger", "Vercel", "Render"],
     image: handicraftImg,
     demo: "https://handicreaft-client.vercel.app/",
@@ -115,14 +115,14 @@ export const PROJECTS: Project[] = [
       "Dynamic pagination and advanced filtering",
       "Responsive design"
     ],
-    architecture: "Leverages Next.js for a fast, SEO-friendly frontend. The backend is a separate Express server deployed on Render, communicating with a MongoDB Atlas cluster. Authentication is handled via JWT. The backend separates controllers, services and repositories, with Swagger API documentation."
+    architecture: "The frontend uses Next.js. The backend is a separate Express server deployed on Render, communicating with a MongoDB Atlas cluster. Authentication is handled via JWT. The backend separates controllers, services and repositories, with Swagger API documentation."
   },
   {
     id: "pathpilot",
     title: "PathPilot",
-    description: "An AI-powered career platform offering resume analysis, skill extraction and personalized job recommendations.",
-    longDescription: "PathPilot is a full-stack AI-powered career intelligence platform designed to help students and early-career professionals improve their employability. The system analyzes uploaded resumes, extracts skills, education, and experience using resume parsing techniques, and provides personalized career recommendations. It also supports job matching and skill feedback. The platform combines traditional NLP, pattern-based extraction, and AI-powered analysis to deliver actionable career insights. PathPilot aims to bridge the gap between academic learning and industry requirements by helping users identify skill gaps, discover relevant opportunities, and follow structured career roadmaps.",
-    summary: "An AI-powered career intelligence platform that parses resumes, extracts skills, and delivers personalized job matching and career advice.",
+    description: "Analyses resumes and recommends roles based on skills and experience.",
+    longDescription: "PathPilot helps students and early-career professionals compare their experience with job requirements. It extracts skills, education and work history from uploaded resumes.",
+    summary: "The platform uses the extracted information to recommend roles and identify skills to develop.",
     tags: ["React.js", "Tailwind CSS", "Node.js", "Express", "MongoDB", "JWT"],
     image: pathpilotImg,
     demo: "https://path-pilot-peach.vercel.app/",
@@ -141,9 +141,9 @@ export const PROJECTS: Project[] = [
   {
     id: "url-shortener",
     title: "URL Shortener",
-    description: "A full-stack link management platform with custom short URLs, QR codes and click analytics.",
-    longDescription: "A full-stack URL shortening service that provides custom slugs, QR code generation, and detailed click tracking for users.",
-    summary: "A professional link management platform with custom slugs, QR codes, and detailed click analytics.",
+    description: "Creates short links and QR codes and tracks clicks.",
+    longDescription: "Users can choose a custom short URL, generate a QR code and review click activity for each link.",
+    summary: "The dashboard displays click data recorded when visitors follow a short link.",
     tags: ["Node.js", "Express", "MongoDB", "React", "JWT", "Recharts"],
     image: urlShortenerImg,
     demo: "https://url-shortener-aneeq.vercel.app/",
@@ -165,18 +165,18 @@ export const EXPERIENCES: Experience[] = [
     role: "Software Engineering Intern",
     period: "June 2026 – Present",
     description: [
-      "Built a RAG-powered document summarization and conversational assistant using Python, FastAPI, LangChain, FAISS and LLM APIs.",
-      "Implemented REST APIs and database-driven applications using C#, ASP.NET Core, Entity Framework Core and SQL Server through structured engineering training."
+      "Built a document assistant using Python, FastAPI, LangChain and FAISS to summarise uploaded files and answer questions about their contents.",
+      "Developed REST APIs and database applications with C#, ASP.NET Core, Entity Framework Core and SQL Server during engineering training."
     ]
   },
   {
-    company: "Freelance / Independent",
+    company: "Independent",
     role: "Freelance Developer",
-    period: "2023 - Present",
+    period: "2023 – Present",
     description: [
-      "Developed and delivered 2+ Node.js bots for prompt-based image generation on Discord and Slack.",
-      "Delivered 4+ frontend projects for agency clients using React.",
-      "Built MERN-based e-commerce and hospital management applications tailored to client requirements."
+      "Delivered 2+ Node.js bots that generate images from text prompts on Discord and Slack.",
+      "Delivered 4+ React frontends for agency clients.",
+      "Built e-commerce and hospital management applications for clients using the MERN stack."
     ]
   }
 ];
@@ -191,15 +191,17 @@ export const EDUCATION: Education[] = [
   {
     institution: "Jamia Millia Islamia",
     degree: "Diploma in Computer Engineering",
-    period: "2023 - 2026",
+    period: "2023 – 2026",
     location: "New Delhi, India"
   }
 ];
 
 export const SKILLS = {
-  languages: ["Python", "C#", "JavaScript", "TypeScript", "SQL", "C/C++"],
-  frameworks: ["FastAPI", "ASP.NET Core", "Entity Framework Core", "Node.js", "Express", "REST APIs", "React", "Next.js", "Tailwind CSS"],
-  tools: ["LangChain", "RAG", "MCP", "LLM APIs", "Embeddings", "BM25", "PostgreSQL", "MongoDB", "SQL Server", "SQLite", "FAISS", "Qdrant", "Git", "Docker", "Linux", "Postman"]
+  'Languages': ['Python', 'C#', 'JavaScript', 'TypeScript', 'SQL', 'C/C++'],
+  'Web Development': ['FastAPI', 'ASP.NET Core', 'Entity Framework Core', 'Node.js', 'Express', 'REST APIs', 'React', 'Next.js', 'Tailwind CSS'],
+  'AI & Retrieval': ['LangChain', 'RAG', 'MCP', 'LLM APIs', 'Embeddings', 'BM25', 'FAISS', 'Qdrant'],
+  'Databases': ['PostgreSQL', 'MongoDB', 'SQL Server', 'SQLite'],
+  'Development Tools': ['Git', 'Docker', 'Linux', 'Postman'],
 };
 
 export const MEDIA: MediaItem[] = [

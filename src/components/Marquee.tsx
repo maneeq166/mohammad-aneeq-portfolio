@@ -12,13 +12,13 @@ export const Marquee = memo(({ text, speed = 20 }: { text: string, speed?: numbe
     return () => observer.disconnect();
   }, []);
   return (
-    <div ref={root} className="relative flex overflow-hidden border-y border-zinc-800/50 bg-zinc-900/10 py-4">
+    <div ref={root} className="relative flex overflow-hidden border-y border-blue-300/15 bg-blue-500/[0.035] py-4">
       <span className="sr-only">{text}</span>
       <div aria-hidden="true" className="marquee-track flex w-max shrink-0 whitespace-nowrap"
         style={{ animationDuration: speed + 's', animationPlayState: paused || !inView ? 'paused' : 'running' }}>
         {Array.from({ length: 2 }, (_, group) => (
           <div key={group} className="flex shrink-0">
-            {Array.from({ length: 10 }, (_, i) => <span key={i} className="mx-12 text-[10px] font-mono font-bold uppercase tracking-[0.5em] text-zinc-400">{text}</span>)}
+            {Array.from({ length: 10 }, (_, i) => <span key={i} className="mx-12 text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-blue-200">{text}</span>)}
           </div>
         ))}
       </div>

@@ -28,7 +28,7 @@ export const Navbar = memo(() => {
 
   const isActive = (path: string, hash?: string) => {
     if (isHome && hash) return location.hash === hash;
-    return location.pathname === path;
+    return location.pathname.replace(/\/+$/, '') === path;
   };
 
   return (
@@ -37,7 +37,7 @@ export const Navbar = memo(() => {
         initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-        className={`pointer-events-auto relative flex w-full max-w-md items-center justify-between gap-4 rounded-full border px-4 py-2.5 transition-all duration-500 sm:max-w-lg sm:gap-6 sm:px-5 sm:py-3 md:max-w-xl ${
+        className={`pointer-events-auto relative flex w-full max-w-md items-center justify-between gap-1 rounded-full border px-2 min-[380px]:px-4 py-2.5 transition-all duration-500 sm:max-w-lg sm:gap-6 sm:px-5 sm:py-3 md:max-w-xl ${
           scrolled
             ? 'border-zinc-800/90 bg-zinc-950/85 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.65)] backdrop-blur-2xl'
             : 'border-zinc-800/40 bg-zinc-950/30 backdrop-blur-md'
@@ -48,7 +48,7 @@ export const Navbar = memo(() => {
         <Link
           to="/"
           className="group relative shrink-0 font-instrument-serif text-xl tracking-tight text-zinc-100 sm:text-2xl"
-          aria-label="Home"
+          aria-label="MA. Home"
         >
           MA
           <span className="text-blue-500 transition-colors group-hover:text-blue-400">.</span>
@@ -63,10 +63,10 @@ export const Navbar = memo(() => {
               <Link
                 key={item.name}
                 to={isHome && item.hash ? item.hash : item.path}
-                className={`relative rounded-full px-2.5 py-1.5 text-[9px] font-mono uppercase tracking-[0.18em] transition-all duration-300 sm:px-3.5 sm:py-2 sm:text-[10px] sm:tracking-[0.22em] ${
+                className={`relative rounded-full px-1.5 min-[380px]:px-2.5 py-2 text-[10px] font-mono uppercase tracking-[0.1em] transition-all duration-300 sm:px-3.5 sm:py-2 sm:text-[10px] sm:tracking-[0.22em] ${
                   active
                     ? 'bg-blue-500/10 text-blue-400'
-                    : 'text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-100'
+                    : 'text-zinc-300 hover:bg-zinc-900/60 hover:text-zinc-100'
                 }`}
               >
                 {item.name}

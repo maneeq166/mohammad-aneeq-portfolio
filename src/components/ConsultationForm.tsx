@@ -53,13 +53,13 @@ export function ConsultationForm() {
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="space-y-5">
           <h2 id="enquiry-heading" className="font-serif italic text-4xl font-light tracking-tight text-zinc-100 sm:text-5xl">
-            Have a project in mind?
+            Project <span className="section-accent not-italic">Enquiry</span>
           </h2>
           <p className="text-lg font-light leading-relaxed text-zinc-400">
-            Let's discuss your requirements, technical challenges and potential solutions.
+            Please describe your project, the problem you want to solve and any deadlines.
           </p>
           <p className="text-sm leading-relaxed text-zinc-400">
-            Share a few details first. I'll review your enquiry and get back to you.
+            I will review your requirements and respond by email.
           </p>
         </div>
 
@@ -90,16 +90,16 @@ export function ConsultationForm() {
           </label>
           <label className={labelClass}>
             <span>Project requirements</span>
-            <textarea name="message" className={fieldClass + ' min-h-32 resize-y'} rows={5} required maxLength={3000} placeholder="Tell me a little about your project..." />
+            <textarea name="message" className={fieldClass + ' min-h-32 resize-y'} rows={5} required maxLength={3000} placeholder="Project goals, requirements and timeline" />
           </label>
-          <p className="text-xs leading-relaxed text-zinc-400">Your details will be used to respond to your enquiry. Please don't include passwords or confidential information.</p>
-          <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-b from-blue-600 to-blue-700 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/20 ring-inset transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+          <p className="text-xs leading-relaxed text-zinc-400">Your details will be used to respond to your enquiry. Please do not include passwords or confidential information.</p>
+          <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl primary-action bg-linear-to-b from-blue-600 to-blue-700 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/20 ring-inset transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
             {status === 'sending' ? 'Sending...' : 'Send Enquiry'}
             <ArrowRight className="h-4 w-4" />
           </button>
           <div role="status" aria-live="polite">
-            {status === 'success' && <p className="text-sm text-emerald-400">Thanks — your enquiry has been sent. I'll review your requirements and get back to you.</p>}
-            {status === 'error' && <p className="text-sm text-red-400">Your enquiry couldn't be sent. Please try again or <a className="underline" href="mailto:aneeqmohd1233@gmail.com">email me directly</a>.</p>}
+            {status === 'success' && <p className="text-sm text-emerald-400">Thank you. Your enquiry has been sent.</p>}
+            {status === 'error' && <p className="text-sm text-red-400">Your enquiry could not be sent. Please try again or <a className="underline" href="mailto:aneeqmohd1233@gmail.com">email me directly</a>.</p>}
           </div>
         </form>
       </div>

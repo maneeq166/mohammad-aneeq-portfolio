@@ -8,13 +8,13 @@ type Message = { role: 'user' | 'assistant'; content: string };
 const PROMPT_LABELS: Record<string, string> = {
   'Tell me about yourself.': 'About me',
   'What are you currently working on?': 'Current work',
-  'Which project are you most proud of?': 'Top project',
-  'Why are you interested in AI Engineering?': 'AI interest',
+  'Which project are you most proud of?': 'Featured project',
+  'Why are you interested in AI Engineering?': 'Applied AI',
   'What AI projects have you built?': 'AI projects',
   'What freelance experience do you have?': 'Client work',
   'What services can you currently provide to clients?': 'Services',
   'Are you available for freelance or contract work?': 'Freelance',
-  'Why should someone hire you?': 'Why hire me',
+  'Why should someone hire you?': 'Work approach',
   "What's your tech stack?": 'Tech stack',
   'What are your career goals?': 'Career goals',
   'How can I contact you?': 'Contact me',
@@ -154,7 +154,7 @@ export const AIAssistantSection = memo(() => {
             hidden={isOpen} style={isOpen ? { display: "none" } : undefined}
             onClick={() => setIsOpen(true)}
             className="fixed bottom-6 right-6 z-[100] flex h-12 items-center gap-2.5 rounded-full border border-zinc-800/80 bg-zinc-950/90 px-4 text-zinc-300 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-colors hover:border-zinc-700 hover:text-zinc-100 sm:bottom-8 sm:right-8 sm:h-auto sm:px-5 sm:py-3"
-            aria-label="Open portfolio assistant"
+            aria-label="Ask me — open portfolio assistant"
           >
             <MessageCircle className="h-4 w-4 text-blue-400" />
             <span className="hidden text-[10px] font-mono uppercase tracking-[0.2em] sm:inline">
@@ -184,7 +184,7 @@ export const AIAssistantSection = memo(() => {
                   Portfolio Assistant
                 </h2>
                 <p className="mt-0.5 text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-400">
-                  Answers about my work
+                  Experience and projects
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-1">
@@ -219,9 +219,7 @@ export const AIAssistantSection = memo(() => {
               {!hasConversation && !isTyping && (
                 <div className="rounded-xl border border-zinc-800/50 bg-zinc-900/30 px-4 py-3.5">
                   <p className="text-sm font-light leading-relaxed text-zinc-400">
-                    Hi — I can answer questions about Mohammad&apos;s experience,
-                    projects, stack, and career goals. Pick a topic below to get
-                    started.
+                    Select a topic to learn about my projects, technical skills or availability.
                   </p>
                 </div>
               )}

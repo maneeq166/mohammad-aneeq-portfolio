@@ -1,3 +1,4 @@
+import { PortfolioFooter } from './PortfolioFooter';
 import { memo, useEffect, useRef, useCallback } from 'react';
 import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -46,7 +47,7 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
                 className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-all text-xs font-medium"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                Live URL
+                Live Demo
               </a>
             )}
             {project.github && (
@@ -73,7 +74,7 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
       <div className="max-w-4xl mx-auto px-6 py-20 space-y-16">
         {/* Header Section */}
         <div className="space-y-8">
-          <h1 ref={heading} tabIndex={-1} className="outline-none text-5xl md:text-7xl font-bold text-white tracking-tight">
+          <h1 ref={heading} tabIndex={-1} className="outline-none text-4xl sm:text-5xl md:text-7xl font-serif italic font-normal text-zinc-100 tracking-tight text-balance">
             {project.title}
           </h1>
           
@@ -93,21 +94,21 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
         {/* Overview Section */}
         <section className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-white">Overview</h2>
+            <h2 className="text-2xl font-medium text-blue-200">Overview</h2>
           </div>
           <div className="space-y-6">
             <p className="text-lg text-zinc-400 leading-relaxed font-light">
               {project.longDescription}
             </p>
-            <div className="p-6 bg-blue-500/5 rounded-xl border border-blue-500/20 text-blue-400 text-base font-light leading-relaxed italic">
-              &ldquo;{project.summary}&rdquo;
+            <div className="p-6 bg-blue-500/5 rounded-xl border border-blue-500/20 text-blue-200 text-base leading-relaxed">
+              {project.summary}
             </div>
           </div>
         </section>
 
         {/* Technologies Section */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white">Technologies</h2>
+          <h2 className="text-2xl font-medium text-blue-200">Tech Stack</h2>
           <ul className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {project.tags.map(tag => (
               <li key={tag} className="flex items-center gap-3 text-zinc-400 group">
@@ -120,7 +121,7 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
 
         {/* Features Section */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white">Features</h2>
+          <h2 className="text-2xl font-medium text-blue-200">Features</h2>
           <ul className="space-y-4">
             {project.features.map((feature, i) => (
               <li key={i} className="flex items-start gap-4 text-zinc-400">
@@ -133,40 +134,13 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
 
         {/* Development Section */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white">Development and Challenges</h2>
+          <h2 className="text-2xl font-medium text-blue-200">Architecture</h2>
           <p className="text-lg text-zinc-400 leading-relaxed font-light">
             {project.architecture}
           </p>
         </section>
 
-        {/* Footer Info */}
-        <div className="pt-20 border-t border-zinc-800/50 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-6 text-[10px] font-mono text-zinc-400 uppercase tracking-[0.2em]">
-            <span>Portfolio built with:</span>
-            <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-6">
-              <div className="flex items-center gap-2 group">
-                <div className="w-1.5 h-1.5 rounded-full bg-blue-400 group-hover:scale-125 transition-transform" />
-                <span className="group-hover:text-zinc-300 transition-colors">React</span>
-              </div>
-              <div className="flex items-center gap-2 group">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover:scale-125 transition-transform" />
-                <span className="group-hover:text-zinc-300 transition-colors">Tailwind</span>
-              </div>
-              <div className="flex items-center gap-2 group">
-                <div className="w-1.5 h-1.5 rounded-full bg-purple-400 group-hover:scale-125 transition-transform" />
-                <span className="group-hover:text-zinc-300 transition-colors">Motion</span>
-              </div>
-              <div className="flex items-center gap-2 group">
-                <div className="w-1.5 h-1.5 rounded-full bg-yellow-400 group-hover:scale-125 transition-transform" />
-                <span className="group-hover:text-zinc-300 transition-colors">Vite</span>
-              </div>
-            </div>
-          </div>
-          
-          <div className="text-[10px] font-mono text-zinc-400 uppercase tracking-[0.2em]">
-            Copyright © Mohammad Aneeq 2025 All rights Reserved
-          </div>
-        </div>
+        <PortfolioFooter />
       </div>
     </motion.div>
   );

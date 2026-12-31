@@ -1,6 +1,6 @@
-import React, { memo } from 'react';
-import { motion } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Hero } from '../components/Hero';
 import { AboutMeStacked } from '../components/AboutMeStacked';
 import { ExperienceSection } from '../components/ExperienceSection';
@@ -9,98 +9,78 @@ import { SkillsSection } from '../components/SkillsSection';
 import { GitHubActivity } from '../components/GitHubActivity';
 import { ContactSection } from '../components/ContactSection';
 import { Marquee } from '../components/Marquee';
-const SectionWrapper = memo(({ children, number, id }: { children: React.ReactNode, number: string, id?: string }) => (
-  <motion.div
-    id={id}
-    initial={{ y: 12 }}
-    whileInView={{ y: 0 }}
-    viewport={{ once: true, margin: "-100px" }}
-    transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-    className="relative"
-  >
-    <div className="absolute top-0 left-6 md:left-12 lg:left-24 flex items-center gap-4 -translate-y-1/2 z-20">
-      <span className="text-[10px] font-mono font-bold text-blue-500 bg-[#050505] px-2">{number}</span>
-      <div className="h-[1px] w-12 bg-zinc-800" />
-    </div>
-    {children}
-  </motion.div>
-));
+import { PROJECTS } from '../constants';
 
-export const Home = () => {
+const featured = PROJECTS.filter(project =>
+  ['document-summary-chat-assistant', 'jamia-connect', 'handicraft-ecommerce'].includes(project.id)
+);
+
+let lastFeatured: { key: string; id: string } | undefined;
+
+function FeaturedProjects() {
+  const { key } = useLocation();
+  const navigation = useNavigationType();
+  useEffect(() => {
+    if (navigation !== 'POP' || lastFeatured?.key !== key) return;
+    const link = document.getElementById('featured-' + lastFeatured.id);
+    lastFeatured = undefined;
+    link?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    link?.focus({ preventScroll: true });
+  }, [key, navigation]);
   return (
-    <div className="relative">
-      <Hero />
-      
-      <SectionWrapper number="01" id="about">
-        <AboutMeStacked />
-      </SectionWrapper>
-      
-      <SectionWrapper number="02" id="projects">
-        <section className="section-padding relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-[40%] h-[40%] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none" />
-          
-          <div className="max-w-4xl relative z-10 space-y-10">
-            <div className="space-y-6">
-              <h2 className="font-serif italic text-5xl md:text-7xl font-light text-zinc-100 tracking-tight">
-                Selected <span className="text-zinc-400 not-italic">Works</span>
-              </h2>
-              <div className="space-y-6 max-w-2xl">
-                <p className="text-xl md:text-2xl text-zinc-400 font-light leading-relaxed">
-                  I've engineered a diverse range of digital solutions, from <span className="text-zinc-100 font-medium">high-performance backend systems</span> to  
-                  <span className="text-zinc-100 font-medium"> immersive frontend experiences</span>.
-                </p>
-                <p className="text-zinc-400 text-lg font-light leading-relaxed">
-                  Each project is a deep dive into specific technical challenges, focusing on scalability, 
-                  performance, and refined user interactions.
-                </p>
-              </div>
+    <ul className="divide-y divide-blue-300/15">
+      {featured.map(project => (
+        <li key={project.id}>
+          <Link to={'/projects/' + project.id} state={{ fromProjects: true }}
+            id={'featured-' + project.id}
+            onClick={event => {
+              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                lastFeatured = { key, id: project.id };
+              }
+            }}
+            className="group flex items-center gap-4 py-5">
+            <img src={project.image} loading="lazy" decoding="async" width="56" height="56" alt=""
+              className="size-14 shrink-0 rounded-xl border border-blue-300/20 object-cover" />
+            <div className="min-w-0 flex-1">
+              <h3 className="text-base font-medium group-hover:text-blue-200">{project.title}</h3>
+              <p className="mt-1 text-sm text-zinc-400">{project.tags.slice(0, 3).join(' · ')}</p>
             </div>
-            
-            <motion.div
-              whileHover={{ x: 8 }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
-            >
-              <Link 
-                to="/projects" 
-                className="inline-flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950/60 px-5 py-3 text-sm font-medium text-zinc-200 transition-all hover:border-zinc-700 hover:text-zinc-100 hover:bg-zinc-900/60 group"
-              >
-                <span className="font-mono uppercase tracking-[0.3em] text-[10px]">
-                  Explore all projects
-                </span>
-                <div className="w-6 h-px bg-zinc-700 transition-colors group-hover:bg-blue-400" />
-                <div className="w-2 h-2 rounded-full bg-blue-500/80 group-hover:bg-blue-400 transition-colors" />
-              </Link>
-            </motion.div>
-          </div>
-        </section>
-      </SectionWrapper>
-
-      <Marquee text="Full Stack Engineering •" />
-
-      <SectionWrapper number="03">
-        <ExperienceSection />
-      </SectionWrapper>
-      
-      <SectionWrapper number="04" id="foundation">
-        <div className="grid lg:grid-cols-2 gap-0 border-y border-zinc-800/50">
-          <div className="border-r border-zinc-800/50">
-            <EducationSection />
-          </div>
-          <div>
-            <SkillsSection />
-          </div>
-        </div>
-      </SectionWrapper>
-
-      <SectionWrapper number="05">
-        <GitHubActivity />
-      </SectionWrapper>
-      
-      <Marquee text="Available for new projects •" speed={30} />
-
-      <SectionWrapper number="06">
-        <ContactSection />
-      </SectionWrapper>
-    </div>
+            <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-blue-300 transition-transform group-hover:-translate-y-0.5" />
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
-};
+}
+
+export const Home = () => (
+  <div className="relative">
+    <Hero />
+    <div id="about"><AboutMeStacked /></div>
+    <section id="projects" className="section-padding patterned-section relative grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+      <div className="space-y-6">
+        <h2 className="font-serif italic text-5xl md:text-7xl font-light tracking-tight">
+          Selected <span className="section-accent not-italic">Projects</span>
+        </h2>
+        <p className="max-w-lg text-lg text-zinc-300 font-light leading-relaxed">
+          I have built a document search assistant, a campus platform for JMI students and a marketplace for handcrafted products.
+        </p>
+        <Link to="/projects" className="inline-flex items-center gap-3 rounded-xl border border-blue-300/25 bg-blue-500/5 px-5 py-3 text-sm font-medium text-blue-100 transition-colors hover:bg-blue-500/15">
+          View All Projects <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+      <FeaturedProjects />
+    </section>
+    <Marquee text="Full-Stack Engineering •" />
+    <ExperienceSection />
+    <div id="foundation" className="border-y border-blue-300/10">
+      <div className="foundation-layout mx-auto grid max-w-7xl lg:grid-cols-[0.9fr_1.1fr]">
+        <EducationSection />
+        <SkillsSection />
+      </div>
+    </div>
+    <GitHubActivity />
+    <Marquee text="Available for new projects •" speed={30} />
+    <ContactSection />
+  </div>
+);

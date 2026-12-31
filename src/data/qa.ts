@@ -6,7 +6,7 @@ export const QA_PAIRS = [
   },
   {
     question: "What are you currently working on?",
-    answer: "I've been a Software Engineering Intern since June 2026, working across backend engineering, .NET, Python and applied AI while pursuing my BTech in Computer Science at BITS Pilani. My projects include a document summarization and chat assistant and a retail support agent.",
+    answer: "I work on backend services and applied AI at Unthinkable Solutions, where I started as a Software Engineering Intern in June 2026. My recent work includes a document assistant that answers questions using uploaded files.",
     featured: true,
   },
   {
@@ -15,15 +15,15 @@ export const QA_PAIRS = [
   },
   {
     question: "Which project are you most proud of?",
-    answer: "Jamia Connect is probably the project I'm most proud of. It combines authentication, real-time communication, file uploads, and user interactions into one platform. It challenged me to think beyond CRUD applications and helped me understand how users interact with a system in real time.",
+    answer: "I built JamiaConnect so students at Jamia Millia Islamia could exchange messages, share academic resources and read campus notices. I used Socket.IO for real-time chat and integrated file uploads with the platform.",
     featured: true,
   },
   {
-    question: "What problem does Jamia Connect solve?",
-    answer: "Jamia Connect was built as a campus platform where students can communicate, share resources, and interact more efficiently. The idea was to create a central place for collaboration rather than relying on scattered communication channels."
+    question: "What problem does JamiaConnect solve?",
+    answer: "JamiaConnect was built as a campus platform where students can communicate, share resources, and interact more efficiently. The idea was to create a central place for collaboration rather than relying on scattered communication channels."
   },
   {
-    question: "How did you build the real-time chat system in Jamia Connect?",
+    question: "How did you build the real-time chat system in JamiaConnect?",
     answer: "I used Socket.IO to establish real-time communication between users. Messages are emitted through socket events and delivered instantly without page refreshes. Building it taught me a lot about event-driven programming, connection management, and handling live user interactions."
   },
   {
@@ -52,7 +52,7 @@ export const QA_PAIRS = [
   },
   {
     question: "Why are you interested in AI Engineering?",
-    answer: "I'm interested in the engineering side of AI rather than the research side. What excites me is building useful applications that combine traditional backend systems with AI capabilities such as retrieval, search, automation, and intelligent workflows.",
+    answer: "I am interested in how language models can use information from documents and business systems. My projects explore search, document summarisation and order support.",
     featured: true,
   },
   {
@@ -66,7 +66,7 @@ export const QA_PAIRS = [
   },
   {
     question: "Are you available for freelance or contract work?",
-    answer: "Yes. I'm open to freelance and contract opportunities, especially projects involving backend development, APIs, automation systems, dashboards, internal tools, or full-stack web applications. I prefer projects where I can solve real business problems rather than only build landing pages.",
+    answer: "Yes. I am available for freelance and contract projects involving APIs, automation, internal tools and full-stack web applications. You can [send a project enquiry](/contact#enquiry) with your requirements.",
     featured: true,
   },
   {
@@ -89,7 +89,7 @@ export const QA_PAIRS = [
   },
   {
     question: "Why should someone hire you?",
-    answer: "I focus on understanding the problem before writing code. I enjoy building systems that are maintainable and practical rather than rushing to ship features. I'm also continuously learning, which helps me adapt quickly when a project requires technologies I'm not yet familiar with.",
+    answer: "I start by clarifying the requirements and identifying how the software will fit into the client’s workflow. I have delivered React frontends for agencies, image generation bots and business applications for e-commerce and hospital management.",
     featured: true,
   },
   {
@@ -103,7 +103,7 @@ export const QA_PAIRS = [
   },
   {
     question: "What are your career goals?",
-    answer: "I'm developing as a software engineering generalist with interests in backend systems, applied AI and product development. I'm open to freelance work, contract opportunities and relevant software engineering roles.",
+    answer: "I am pursuing software engineering roles that combine backend development, applied AI and full-stack product development.",
     featured: true,
   },
   {

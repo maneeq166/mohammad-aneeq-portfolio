@@ -4,24 +4,24 @@ import { EDUCATION } from '../constants';
 export const EducationSection = memo(() => {
   return (
     <section id="education" className="section-padding relative overflow-hidden h-full">
-      <div className="absolute bottom-0 right-0 w-[50%] h-[50%] bg-purple-500/5 blur-[100px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[50%] h-[50%] bg-blue-500/5 blur-[100px] rounded-full pointer-events-none" />
       
-      <div className="space-y-16 relative z-10">
+      <div className="space-y-10 relative z-10">
         <div className="space-y-4">
           <h2 className="font-serif italic text-4xl md:text-5xl font-light text-zinc-100 tracking-tight">
-            Academic <span className="text-zinc-400 not-italic">Foundation</span>
+            Education
           </h2>
         </div>
 
         <div className="space-y-8">
           {EDUCATION.map((edu, i) => (
-            <div key={i} className="p-8 glass-card rounded-[2rem] border-zinc-800/50 space-y-4 hover:bg-zinc-900/60 transition-all duration-500 group">
-              <div className="flex justify-between items-start">
-                <h3 className="font-serif italic text-xl font-light text-zinc-100 group-hover:text-blue-400 transition-colors">{edu.institution}</h3>
-                <span className="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-widest">{edu.period}</span>
+            <div key={i} className="p-6 sm:p-8 glass-card rounded-2xl border-zinc-800/50 space-y-4 hover:bg-zinc-900/60 transition-all duration-500 group">
+              <div className="flex flex-wrap justify-between gap-x-4 gap-y-2 items-baseline">
+                <h3 className="font-serif italic text-2xl font-normal text-zinc-100 group-hover:text-blue-400 transition-colors">{edu.institution}</h3>
+                <span className="text-[11px] font-mono text-blue-200 uppercase tracking-widest">{edu.period}</span>
               </div>
               <div className="space-y-1">
-                <p className="text-zinc-400 text-sm font-medium">{edu.degree}</p>
+                <p className="text-zinc-300 text-base">{edu.degree}</p>
                 <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">{edu.location}</p>
               </div>
             </div>

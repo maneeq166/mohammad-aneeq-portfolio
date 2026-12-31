@@ -32,12 +32,9 @@ export const ResumePage = () => {
             className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
           >
             <div className="space-y-2">
-              <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-blue-400/80">
-                Document / CV
-              </p>
               <h1 className="font-serif text-3xl font-light italic tracking-tight text-zinc-100 sm:text-4xl md:text-5xl">
                 Professional{' '}
-                <span className="text-zinc-400 not-italic">Resume</span>
+                <span className="section-accent not-italic">Resume</span>
               </h1>
             </div>
             <Link

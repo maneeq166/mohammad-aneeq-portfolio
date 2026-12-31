@@ -18,16 +18,16 @@ export const MediaSection = memo(({ showAll = false }: MediaSectionProps) => {
     <section id="media" className="section-padding relative overflow-hidden">
       <div className="absolute top-1/2 left-0 w-[30%] h-[30%] bg-blue-500/5 blur-[100px] rounded-full pointer-events-none" />
       
-      <div className="space-y-20 relative z-10">
+      <div className="space-y-12 relative z-10">
         <div className="space-y-4">
           <h2 className="font-serif italic text-5xl md:text-7xl font-light text-zinc-100 tracking-tight">
-            Cultural <span className="text-zinc-400 not-italic">Artifacts</span>
+            Films <span className="section-accent not-italic">&amp; Music</span>
           </h2>
         </div>
 
         <div className="space-y-16">
           <div className="space-y-8">
-            <h3 className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-zinc-400">Favorite Cinema</h3>
+            <h3 className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-zinc-400">Favourite Films</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {movies.map((movie, i) => (
                 <a 
@@ -45,7 +45,7 @@ export const MediaSection = memo(({ showAll = false }: MediaSectionProps) => {
           </div>
 
           <div className="space-y-8">
-            <h3 className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-zinc-400">Sonic Landscape</h3>
+            <h3 className="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-zinc-400">Favourite Songs</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {music.map((song, i) => (
                 <a 

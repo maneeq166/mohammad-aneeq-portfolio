@@ -29,15 +29,15 @@ export const GitHubActivity = memo(() => {
   return (
     <section
       id="activity"
-      className="section-padding relative w-full max-w-[90rem] overflow-hidden"
+      className="section-padding relative w-full overflow-hidden"
     >
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[60%] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="space-y-16 relative z-10">
+      <div className="space-y-12 relative z-10">
         <div className="space-y-4">
           <h2 className="font-serif italic text-5xl md:text-7xl font-light text-zinc-100 tracking-tight">
             Engineering{" "}
-            <span className="text-zinc-400 not-italic">Activity</span>
+            <span className="section-accent not-italic">Activity</span>
           </h2>
         </div>
 
@@ -63,7 +63,7 @@ export const GitHubActivity = memo(() => {
                     </h3>
                   </div>
                 </div>
-                <ExternalLink className="h-4 w-4 shrink-0 text-zinc-400 group-hover/card:text-zinc-400 transition-colors" />
+                <ExternalLink className="h-4 w-4 shrink-0 text-blue-300 group-hover/card:text-blue-200 transition-colors" />
               </div>
 
               <div ref={calendarRef} className="github-activity-scroll w-full min-h-[160px]">
@@ -86,7 +86,7 @@ export const GitHubActivity = memo(() => {
                   <Github className="h-4 w-4 text-zinc-400 transition-colors group-hover:text-zinc-100" />
                 </div>
                 <div className="mt-6 flex items-center justify-between gap-4 text-zinc-100">
-                  <span>Follow Profile</span>
+                  <span>View Profile</span>
                   <ExternalLink className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>
               </a>
@@ -102,10 +102,10 @@ export const GitHubActivity = memo(() => {
                 </div>
 
                 <div className="mt-6 flex items-center justify-between gap-4 text-zinc-100">
-                  <span>View Stats</span>
+                  <span>View Statistics</span>
                   <img
                     src={wakatimeLogo}
-                    alt="WakaTime"
+                    alt=""
                     className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                 </div>

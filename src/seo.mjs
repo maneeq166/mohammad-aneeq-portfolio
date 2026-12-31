@@ -7,7 +7,7 @@ export const pages = {
     description: 'Mohammad Aneeq, Software Engineering Intern at Unthinkable Solutions and freelance developer. Explore backend systems, full-stack applications and applied AI projects.',
     socialDescription: 'Software engineer building backend systems, full-stack applications and AI-powered solutions.',
   },
-  '/projects': { title: 'Full-Stack & Backend Projects | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s backend, full-stack and AI engineering projects, including RAG, agentic AI, JamiaConnect, e-commerce, PathPilot and URL Shortener.' },
+  '/projects': { title: 'Backend, Full-Stack & AI Projects | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s backend, full-stack and AI engineering projects, including RAG, agentic AI, JamiaConnect, e-commerce, PathPilot and URL Shortener.' },
   '/projects/document-summary-chat-assistant': { title: 'Document Summary & Chat Assistant | Mohammad Aneeq', description: 'Explore a Python and FastAPI document assistant featuring RAG, document summarization, OCR and conversational question answering.', projectName: 'Document Summary and Chat Assistant' },
   '/projects/retail-support-agent': { title: 'Retail Support Agent | Mohammad Aneeq', description: 'A technical assessment project using stateful AI, BM25, vector retrieval and MCP tools for grounded retail support.', projectName: 'Retail Support Agent' },
   '/projects/jamia-connect': { title: 'JamiaConnect | Mohammad Aneeq', description: 'A MERN campus community platform for Jamia Millia Islamia students with real-time chat, academic resources and student blogs.', projectName: 'JamiaConnect' },
@@ -17,9 +17,9 @@ export const pages = {
   '/experience': { title: 'Software Engineering Experience | Mohammad Aneeq', description: 'Mohammad Aneeq’s software engineering internship at Unthinkable Solutions and freelance experience building backend and full-stack applications.' },
   '/education': { title: 'Education | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s BTech studies at BITS Pilani and Diploma in Computer Engineering at Jamia Millia Islamia.' },
   '/activity': { title: 'Engineering Activity | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s GitHub contributions and engineering activity.' },
-  '/media': { title: 'Media | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s favorite cinema and music.' },
+  '/media': { title: 'Films & Music | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s favourite films and music.' },
   '/resume': { title: 'Resume | Mohammad Aneeq', description: 'View Mohammad Aneeq’s professional software engineering resume.' },
-  '/contact': { title: 'Contact | Mohammad Aneeq', description: 'Contact Mohammad Aneeq about engineering challenges and technical collaborations.' },
+  '/contact': { title: 'Contact | Mohammad Aneeq', description: 'Contact Mohammad Aneeq about software engineering roles, freelance projects and technical partnerships.' },
 };
 
 export function getPageSeo(pathname) {

@@ -3,7 +3,7 @@ import { ActivityCalendar, type Activity } from 'react-activity-calendar';
 const CACHE_KEY = 'portfolio-github-contributions-v1';
 const TTL = 24 * 60 * 60 * 1000;
 const URL = 'https://github-contributions-api.jogruber.de/v4/maneeq166?y=last';
-const theme = { dark: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'] };
+const theme = { dark: ['#192131', '#21477e', '#306bc3', '#559df5', '#9ddcff'] };
 type Cache = { savedAt: number; data: Activity[] };
 export function validActivities(data: unknown): data is Activity[] {
   return Array.isArray(data) && data.length > 0 && data.length <= 370 && data.every(day =>

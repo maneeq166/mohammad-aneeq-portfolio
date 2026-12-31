@@ -55,7 +55,7 @@ export const ProjectsPage = () => {
               className="glass-card group relative h-full p-5 sm:p-6 rounded-2xl hover:bg-zinc-900/60 hover:border-zinc-700/50 transition-all cursor-pointer flex items-center gap-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
             >
               <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden group-hover:border-zinc-600 transition-colors shadow-inner">
-                <img src={project.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <img src={'/thumbnails/' + project.id + '.webp'} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
               
               <div className="space-y-1 flex-1">

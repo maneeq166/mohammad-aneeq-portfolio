@@ -37,7 +37,7 @@ function FeaturedProjects() {
           <ProjectLink project={project} id={'featured-' + project.id}
             remember={() => { lastFeatured = { key, id: project.id }; }}
             className="group flex items-center gap-4 py-5">
-            <img src={project.image} loading="lazy" decoding="async" width="56" height="56" alt=""
+            <img src={'/thumbnails/' + project.id + '.webp'} loading="lazy" decoding="async" width="56" height="56" alt=""
               className="size-14 shrink-0 rounded-xl border border-blue-300/20 object-cover" />
             <div className="min-w-0 flex-1">
               <h3 className="text-base font-medium group-hover:text-blue-200">{project.title}</h3>

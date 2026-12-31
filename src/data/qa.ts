@@ -1,12 +1,12 @@
 export const QA_PAIRS = [
   {
     question: "Tell me about yourself.",
-    answer: "I'm Mohammad Aneeq, a Software Engineering Intern and Computer Engineering student. I started with full-stack development and built projects using React, Next.js, Node.js, Express, and MongoDB. Recently, I've been focusing more on backend engineering and AI systems because I enjoy designing APIs, databases, and scalable software. My current learning path includes Python, FastAPI, PostgreSQL, Redis, Docker, and AI-powered applications.",
+    answer: "I'm Mohammad Aneeq, a Software Engineering Intern at Unthinkable Solutions and a BTech Computer Science student at BITS Pilani. My experience spans backend engineering, full-stack development and applied AI, including Python, .NET and JavaScript technologies.",
     featured: true,
   },
   {
     question: "What are you currently working on?",
-    answer: "Right now I'm focused on strengthening my backend engineering fundamentals while transitioning from the MERN stack to Python and FastAPI. I'm also building backend-focused projects, learning PostgreSQL and Redis, and exploring AI systems such as RAG pipelines and agent workflows.",
+    answer: "I'm working across backend engineering, .NET, Python and applied AI systems while pursuing my BTech at BITS Pilani. My projects include a document summarization and chat assistant and a retail support agent.",
     featured: true,
   },
   {
@@ -35,8 +35,8 @@ export const QA_PAIRS = [
     answer: "The project is a full-stack e-commerce platform built with Next.js, Node.js, MongoDB, and Razorpay. It includes authentication, product management, shopping cart functionality, and payment integration. It was a good introduction to building larger applications with multiple moving parts."
   },
   {
-    question: "What is the Hospital Management System you're building?",
-    answer: "It's a backend-focused system designed to manage hospital operations such as patient records, appointments, billing, pharmacy, and laboratory workflows. The goal is to learn production-style backend engineering while solving a real business problem."
+    question: "What is your Hospital Management System project?",
+    answer: "I developed a MERN-based hospital management application as part of my freelance work. I don't publicly share client-specific details."
   },
   {
     question: "How do you usually design a backend system?",
@@ -44,7 +44,7 @@ export const QA_PAIRS = [
   },
   {
     question: "How do you handle authentication and authorization?",
-    answer: "In my projects I've primarily used JWT-based authentication. Users log in, receive a token, and protected routes verify that token before allowing access. I'm currently learning more advanced concepts such as refresh tokens, RBAC, and OAuth."
+    answer: "I've used JWT-based authentication, protected routes, role-based access and Google OAuth in my projects."
   },
   {
     question: "How do you design databases for your projects?",
@@ -56,8 +56,9 @@ export const QA_PAIRS = [
     featured: true,
   },
   {
-    question: "What AI projects are you planning to build?",
-    answer: "I plan to build a document search platform, a RAG-based knowledge assistant, and workflow automation systems that use AI for decision making. The focus is on practical systems rather than demo applications."
+    question: "What AI projects have you built?",
+    answer: "I've developed a document summarization and chat assistant using RAG, along with a retail support agent that combines knowledge retrieval and MCP tools for operational queries. The retail project is a technical assessment and its source code is private.",
+    featured: true,
   },
   {
     question: "What is RAG and why are you learning it?",
@@ -69,8 +70,14 @@ export const QA_PAIRS = [
     featured: true,
   },
   {
+    question: "What freelance experience do you have?",
+    answer: "Since 2023, I've delivered Node.js image-generation bots for Discord and Slack, frontend projects for agencies, and MERN-based e-commerce and hospital management applications.",
+    featured: true,
+  },
+  {
     question: "What services can you currently provide to clients?",
-    answer: "I can build full-stack web applications, backend APIs, dashboards, authentication systems, real-time applications, admin panels, internal tools, and custom business software. I can also help improve existing applications by adding features or fixing issues."
+    answer: "I develop backend APIs, full-stack applications, AI integrations, automation systems and custom business software using Python, .NET and JavaScript technologies.",
+    featured: true,
   },
   {
     question: "What type of projects are you looking for?",
@@ -87,21 +94,21 @@ export const QA_PAIRS = [
   },
   {
     question: "What kind of opportunities are you looking for?",
-    answer: "I'm interested in internships, freelance work, contract opportunities, and collaborations that allow me to gain experience in backend engineering, AI systems, and product development. Long term, I want to work on scalable software products and challenging engineering problems."
+    answer: "I'm open to freelance and contract work, collaborations and relevant software engineering opportunities across backend, full-stack and applied AI."
   },
   {
     question: "What's your tech stack?",
-    answer: "My core stack spans React, Next.js, Node.js, Express, and MongoDB from extensive full-stack work. I'm transitioning toward Python, FastAPI, PostgreSQL, Redis, and Docker for backend-focused development. I also work with Socket.IO for real-time communication, JWT for authentication, and various cloud platforms. Currently exploring AI engineering tooling including RAG pipelines and agent workflows.",
+    answer: "My experience spans Python, FastAPI, C#, ASP.NET Core, Entity Framework Core, LangChain, React, Next.js, Node.js, Express, SQL and MongoDB, alongside RAG, MCP and vector retrieval systems.",
     featured: true,
   },
   {
     question: "What are your career goals?",
-    answer: "I'm pursuing opportunities in backend engineering, AI systems, and product development — through internships, freelance contracts, or full-time roles. Long term, I want to work on scalable software products and challenging engineering problems that combine traditional backend architecture with AI capabilities. I'm particularly interested in roles where I can design APIs, build distributed systems, and develop practical AI applications.",
+    answer: "I'm developing as a software engineering generalist with interests in backend systems, applied AI and product development. I'm open to freelance work, contract opportunities and relevant software engineering roles.",
     featured: true,
   },
   {
     question: "How can I contact you?",
-    answer: "The best way to reach me is by [Email](mailto:aneeqmohd1233@gmail.com). You can also connect on [LinkedIn](https://linkedin.com/in/mohammad-aneeq) or [GitHub](https://github.com/maneeq166). Visit the [Contact section](#contact) on this portfolio to get in touch directly.",
+    answer: "The best way to reach me is by [Email](mailto:aneeqmohd1233@gmail.com). You can also connect on [LinkedIn](https://linkedin.com/in/mohammad-aneeq) or [GitHub](https://github.com/maneeq166). Visit the [Contact page](/contact) for enquiries.",
     featured: true,
   }
 ];

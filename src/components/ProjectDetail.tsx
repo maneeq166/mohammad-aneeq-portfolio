@@ -1,28 +1,35 @@
-import { memo, useEffect } from 'react';
+import { memo, useEffect, useRef, useCallback } from 'react';
+import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { 
   Github, 
   ExternalLink,
-  Code2,
   ChevronLeft,
 } from 'lucide-react';
-import { Project } from '../constants';
+import { PROJECTS, Project } from '../constants';
 
 export const ProjectDetail = memo(({ project, onClose }: { project: Project; onClose: () => void }) => {
+  const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+    heading.current?.focus({ preventScroll: true });
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [onClose, project.id]);
 
   return (
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[150] bg-[#050505] overflow-y-auto"
+      className="min-h-screen bg-[#050505]"
     >
       {/* Top Navigation Bar */}
       <div className="sticky top-0 z-20 bg-[#050505]/80 backdrop-blur-md border-b border-zinc-800/50">
-        <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 min-h-16 py-3 flex flex-wrap gap-3 items-center justify-between">
           <button 
             onClick={onClose}
             className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm font-medium"
@@ -30,7 +37,7 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
             <ChevronLeft className="w-4 h-4" />
             Back
           </button>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             {project.demo && (
               <a 
                 href={project.demo} 
@@ -50,7 +57,13 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
                 className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-all text-xs font-medium"
               >
                 <Github className="w-3.5 h-3.5" />
-                GitHub
+                {project.githubBackend ? "GitHub Frontend" : project.id === "handicraft-ecommerce" ? "GitHub Backend" : "GitHub"}
+              </a>
+            )}
+            {project.githubBackend && (
+              <a href={project.githubBackend} target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-all text-xs font-medium">
+                <Github className="w-3.5 h-3.5" /> GitHub Backend
               </a>
             )}
           </div>
@@ -60,14 +73,14 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
       <div className="max-w-4xl mx-auto px-6 py-20 space-y-16">
         {/* Header Section */}
         <div className="space-y-8">
-          <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight">
+          <h1 ref={heading} tabIndex={-1} className="outline-none text-5xl md:text-7xl font-bold text-white tracking-tight">
             {project.title}
           </h1>
           
           <div className="aspect-video rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800/50 shadow-2xl">
             <img
               src={project.image}
-              alt={project.title}
+              alt={project.imageAlt || project.title}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"
@@ -125,41 +138,11 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
           </p>
         </section>
 
-        {/* Technical Snippet Section (Mocked for layout) */}
-        <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white">Technical Implementation</h2>
-          <div className="rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
-            <div className="flex items-center justify-between px-4 py-2 bg-zinc-900 border-b border-zinc-800">
-              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">package.json</span>
-              <Code2 className="w-3 h-3 text-zinc-600" />
-            </div>
-            <pre className="p-6 text-sm font-mono text-zinc-400 overflow-x-auto">
-              <code>{`{
-  "name": "${project.title.toLowerCase().replace(/\s+/g, '-')}",
-  "version": "1.0.0",
-  "dependencies": {
-    "react": "^18.2.0",
-    "tailwindcss": "^3.3.0"
-  }
-}`}</code>
-            </pre>
-          </div>
-        </section>
-
-        {/* Conclusion Section */}
-        <section className="space-y-6 pb-20">
-          <h2 className="text-2xl font-bold text-white">Conclusion</h2>
-          <p className="text-lg text-zinc-400 leading-relaxed font-light">
-            Building {project.title} was a rewarding experience that enhanced my understanding of modern web development. 
-            It allowed me to explore complex technical challenges and deliver a refined user experience.
-          </p>
-        </section>
-
         {/* Footer Info */}
         <div className="pt-20 border-t border-zinc-800/50 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex items-center gap-6 text-[10px] font-mono text-zinc-400 uppercase tracking-[0.2em]">
-            <span>Built with:</span>
-            <div className="flex items-center gap-6">
+          <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-6 text-[10px] font-mono text-zinc-400 uppercase tracking-[0.2em]">
+            <span>Portfolio built with:</span>
+            <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-6">
               <div className="flex items-center gap-2 group">
                 <div className="w-1.5 h-1.5 rounded-full bg-blue-400 group-hover:scale-125 transition-transform" />
                 <span className="group-hover:text-zinc-300 transition-colors">React</span>
@@ -187,3 +170,16 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
     </motion.div>
   );
 });
+
+export function ProjectRoute() {
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const project = PROJECTS.find(item => item.id === slug);
+  const close = useCallback(() => {
+    if (location.state?.fromProjects) navigate(-1);
+    else navigate('/projects', { replace: true });
+  }, [navigate, location.state]);
+  if (!project) return <div className="min-h-screen bg-[#050505] p-24 text-white"><h1>Project not found</h1><Link to="/projects" className="text-blue-400 underline">Back to projects</Link></div>;
+  return <ProjectDetail project={project} onClose={close} />;
+}

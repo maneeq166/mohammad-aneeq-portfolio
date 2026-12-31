@@ -8,6 +8,7 @@ import { getPageSeo, getStructuredData } from './seo.mjs';
 
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })));
+const ProjectRoute = lazy(() => import('./components/ProjectDetail').then(m => ({ default: m.ProjectRoute })));
 const ExperiencePage = lazy(() => import('./pages/ExperiencePage').then(m => ({ default: m.ExperiencePage })));
 const EducationPage = lazy(() => import('./pages/EducationPage').then(m => ({ default: m.EducationPage })));
 const ActivityPage = lazy(() => import('./pages/ActivityPage').then(m => ({ default: m.ActivityPage })));
@@ -119,6 +120,7 @@ function AnimatedRoutes() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:slug" element={<ProjectRoute />} />
             <Route path="/experience" element={<ExperiencePage />} />
             <Route path="/education" element={<EducationPage />} />
             <Route path="/activity" element={<ActivityPage />} />
@@ -132,18 +134,24 @@ function AnimatedRoutes() {
   );
 }
 
-export default function App() {
+function AppContent() {
+  const { pathname } = useLocation();
+  const isProject = /^\/projects\/[^/]+\/?$/.test(pathname);
   return (
-    <Router>
+    <>
       <PageMetadata />
       <ScrollHandler />
       <CustomCursor />
-      <Navbar />
-      <AnimatedRoutes />
-      <BackToTop />
-      <Suspense fallback={null}>
+      {!isProject && <Navbar />}
+      <main><AnimatedRoutes /></main>
+      {!isProject && <BackToTop />}
+      {!isProject && <Suspense fallback={null}>
         <AIAssistantSection />
-      </Suspense>
-    </Router>
+      </Suspense>}
+    </>
   );
+}
+
+export default function App() {
+  return <Router><AppContent /></Router>;
 }

@@ -51,6 +51,7 @@ export const PROJECTS: Project[] = [
     summary: "A Python and FastAPI application combining document processing, summarization and document-grounded conversational retrieval.",
     tags: ["Python", "FastAPI", "LangChain", "FAISS", "SQLite", "Streamlit"],
     image: documentSummaryImg,
+    github: "https://github.com/maneeq166/document-summary-chat-assistant",
     imageAlt: "Document architecture: uploads flow through extraction and chunking to summaries and FAISS retrieval; chat uses retrieval and SQLite history.",
     features: [
       "PDF, DOCX and image processing with OCR",
@@ -162,19 +163,20 @@ export const EXPERIENCES: Experience[] = [
   {
     company: "Unthinkable Solutions",
     role: "Software Engineering Intern",
-    period: "2026 – Present",
+    period: "June 2026 – Present",
     description: [
-      "Selected from Jamia Millia Islamia Polytechnic for a company-sponsored role with integrated BITS Work Integrated Learning Program (BTech).",
-      "Building production software and gaining professional industry experience alongside higher education."
+      "Built a RAG-powered document summarization and conversational assistant using Python, FastAPI, LangChain, FAISS and LLM APIs.",
+      "Implemented REST APIs and database-driven applications using C#, ASP.NET Core, Entity Framework Core and SQL Server through structured engineering training."
     ]
   },
   {
     company: "Freelance / Independent",
-    role: "Backend & Full-Stack Developer",
+    role: "Freelance Developer",
     period: "2023 - Present",
     description: [
-      "Architected and deployed multiple full-stack applications using the MERN and Next.js stacks.",
-      "Integrating AI capabilities into applications using LLM APIs, embeddings, and RAG pipelines."
+      "Developed and delivered 2+ Node.js bots for prompt-based image generation on Discord and Slack.",
+      "Delivered 4+ frontend projects for agency clients using React.",
+      "Built MERN-based e-commerce and hospital management applications tailored to client requirements."
     ]
   }
 ];
@@ -182,9 +184,9 @@ export const EXPERIENCES: Experience[] = [
 export const EDUCATION: Education[] = [
   {
     institution: "BITS Pilani",
-    degree: "BITS Work Integrated Learning Program (BTech) — Company-Sponsored",
+    degree: "Bachelor of Technology in Computer Science",
     period: "2026 – Present",
-    location: "Work Integrated, India"
+    location: "India"
   },
   {
     institution: "Jamia Millia Islamia",
@@ -195,9 +197,9 @@ export const EDUCATION: Education[] = [
 ];
 
 export const SKILLS = {
-  languages: ["Python", "Java", "JavaScript", "TypeScript", "C/C++", "SQL", "HTML/CSS"],
-  frameworks: ["React", "Node.js", "Express", "Next.js", "FastAPI"],
-  tools: ["Git", "Docker", "Linux", "PostgreSQL", "Redis", "MongoDB", "Vercel", "Render"]
+  languages: ["Python", "C#", "JavaScript", "TypeScript", "SQL", "C/C++"],
+  frameworks: ["FastAPI", "ASP.NET Core", "Entity Framework Core", "Node.js", "Express", "REST APIs", "React", "Next.js", "Tailwind CSS"],
+  tools: ["LangChain", "RAG", "MCP", "LLM APIs", "Embeddings", "BM25", "PostgreSQL", "MongoDB", "SQL Server", "SQLite", "FAISS", "Qdrant", "Git", "Docker", "Linux", "Postman"]
 };
 
 export const MEDIA: MediaItem[] = [

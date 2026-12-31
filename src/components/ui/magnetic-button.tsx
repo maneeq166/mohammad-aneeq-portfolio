@@ -1,61 +1,24 @@
-import React, { memo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { memo, useRef, type ReactNode, type PointerEvent } from 'react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
 
-export const MagneticButton = memo(({
-  children,
-  strength = 0.8,
-  maxDistance = 100,
-}: {
-  children: React.ReactNode;
-  strength?: number;
-  maxDistance?: number;
+export const MagneticButton = memo(({ children, strength = 0.8, maxDistance = 100 }: {
+  children: ReactNode; strength?: number; maxDistance?: number;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-
-    const { width, height, left, top } = ref.current.getBoundingClientRect();
-    const { clientX, clientY } = e;
-
-    let x = (clientX - (left + width / 2)) * strength;
-    let y = (clientY - (top + height / 2)) * strength;
-
-    const distance = Math.hypot(x, y);
-    if (distance > maxDistance) {
-      const scale = maxDistance / distance;
-      x *= scale;
-      y *= scale;
-    }
-
-    setPosition({ x, y });
+  const x = useMotionValue(0), y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 150, damping: 25, mass: 0.1 });
+  const springY = useSpring(y, { stiffness: 150, damping: 25, mass: 0.1 });
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (!ref.current || e.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    const rect = ref.current.getBoundingClientRect();
+    let dx = (e.clientX - rect.left - rect.width / 2) * strength;
+    let dy = (e.clientY - rect.top - rect.height / 2) * strength;
+    const distance = Math.hypot(dx, dy);
+    if (distance > maxDistance) { dx *= maxDistance / distance; dy *= maxDistance / distance; }
+    x.set(dx); y.set(dy);
   };
-
-  const handleMouseLeave = () => {
-    setPosition({ x: 0, y: 0 });
-  };
-
-  const hasMoved = position.x !== 0 || position.y !== 0;
-  return (
-    <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="cursor-pointer rounded-xl transition-colors duration-150"
-      style={{
-        borderColor: hasMoved ? 'var(--show-color, #3b82f6)' : 'transparent',
-        backgroundColor: hasMoved
-          ? 'color-mix(in srgb, var(--show-color, #3b82f6) 20%, transparent)'
-          : 'transparent',
-      }}
-    >
-      <motion.div
-        ref={ref}
-        animate={{ x: position.x, y: position.y }}
-        transition={{ type: 'spring', stiffness: 150, damping: 25, mass: 0.1 }}
-      >
-        {children}
-      </motion.div>
-    </div>
-  );
+  return <div ref={ref} onPointerMove={move} onPointerLeave={() => { x.set(0); y.set(0); }}
+    className="cursor-pointer rounded-xl transition-colors duration-150 hover:bg-blue-500/10">
+    <motion.div style={{ x: springX, y: springY }}>{children}</motion.div>
+  </div>;
 });

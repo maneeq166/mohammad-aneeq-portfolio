@@ -1,7 +1,7 @@
 import React, { memo, useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, X, RotateCcw } from 'lucide-react';
-import { FEATURED_QA_PAIRS } from '../data/qa';
+type Prompt = { question: string; answer: string };
 
 type Message = { role: 'user' | 'assistant'; content: string };
 
@@ -64,12 +64,40 @@ export const AIAssistantSection = memo(() => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const restoreFocus = useRef(false);
+  const [prompts, setPrompts] = useState<Prompt[]>([]);
+  const [promptError, setPromptError] = useState(false);
+  const clearTimer = () => { if (timer.current !== null) clearTimeout(timer.current); timer.current = null; };
+  const close = useCallback(() => {
+    restoreFocus.current = true; clearTimer(); setIsOpen(false);
+  }, []);
+  useEffect(() => {
+    if (isOpen) {
+      closeButton.current?.focus();
+      const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+      window.addEventListener('keydown', escape);
+      return () => window.removeEventListener('keydown', escape);
+    }
+    if (restoreFocus.current) { launcher.current?.focus(); restoreFocus.current = false; }
+  }, [isOpen, close]);
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    setPromptError(false);
+    import('../data/qa').then(m => { if (active) setPrompts(m.FEATURED_QA_PAIRS); })
+      .catch(() => { if (active) setPromptError(true); });
+    return () => { active = false; };
+  }, [isOpen]);
+  useEffect(() => () => clearTimer(), []);
 
   const scrollToBottom = useCallback(() => {
     requestAnimationFrame(() => {
       scrollRef.current?.scrollTo({
         top: scrollRef.current.scrollHeight,
-        behavior: 'smooth',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       });
     });
   }, []);
@@ -93,7 +121,8 @@ export const AIAssistantSection = memo(() => {
       setIsTyping(true);
 
       const delay = 500 + Math.random() * 400;
-      setTimeout(() => {
+      timer.current = setTimeout(() => {
+        timer.current = null;
         setIsTyping(false);
         setMessages((prev) => [...prev, { role: 'assistant', content: answer }]);
       }, delay);
@@ -102,6 +131,7 @@ export const AIAssistantSection = memo(() => {
   );
 
   const handleReset = () => {
+    clearTimer();
     setMessages([]);
     setIsTyping(false);
   };
@@ -111,13 +141,17 @@ export const AIAssistantSection = memo(() => {
   return (
     <>
       <AnimatePresence>
-        {!isOpen && (
+        {(
           <motion.button
-            initial={{ scale: 0, opacity: 0 }}
+            initial={false}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
+            ref={launcher}
+            aria-haspopup="dialog"
+            aria-expanded={isOpen}
+            hidden={isOpen} style={isOpen ? { display: "none" } : undefined}
             onClick={() => setIsOpen(true)}
             className="fixed bottom-6 right-6 z-[100] flex h-12 items-center gap-2.5 rounded-full border border-zinc-800/80 bg-zinc-950/90 px-4 text-zinc-300 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-colors hover:border-zinc-700 hover:text-zinc-100 sm:bottom-8 sm:right-8 sm:h-auto sm:px-5 sm:py-3"
             aria-label="Open portfolio assistant"
@@ -133,6 +167,7 @@ export const AIAssistantSection = memo(() => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            role="dialog" aria-modal="false" aria-labelledby="portfolio-assistant-heading"
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
@@ -145,10 +180,10 @@ export const AIAssistantSection = memo(() => {
             {/* Header */}
             <div className="flex items-start justify-between gap-3 border-b border-zinc-800/60 px-4 py-3.5 sm:px-5">
               <div className="min-w-0">
-                <h2 className="font-instrument-serif text-lg leading-tight text-zinc-100 sm:text-xl">
+                <h2 id="portfolio-assistant-heading" className="font-instrument-serif text-lg leading-tight text-zinc-100 sm:text-xl">
                   Portfolio Assistant
                 </h2>
-                <p className="mt-0.5 text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-600">
+                <p className="mt-0.5 text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-400">
                   Answers about my work
                 </p>
               </div>
@@ -157,7 +192,7 @@ export const AIAssistantSection = memo(() => {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-900 hover:text-zinc-300"
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-zinc-300"
                     aria-label="Clear conversation"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
@@ -165,8 +200,9 @@ export const AIAssistantSection = memo(() => {
                 )}
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-900 hover:text-zinc-100"
+                  ref={closeButton}
+                  onClick={close}
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-zinc-100"
                   aria-label="Close assistant"
                 >
                   <X className="h-4 w-4" />
@@ -177,6 +213,7 @@ export const AIAssistantSection = memo(() => {
             {/* Messages */}
             <div
               ref={scrollRef}
+              role="log" aria-live="polite" aria-relevant="additions text"
               className="flex-1 space-y-3 overflow-y-auto px-4 py-4 sm:px-5"
             >
               {!hasConversation && !isTyping && (
@@ -228,11 +265,13 @@ export const AIAssistantSection = memo(() => {
 
             {/* Suggested prompts */}
             <div className="border-t border-zinc-800/60 px-4 py-3 sm:px-5">
-              <p className="mb-2 text-[9px] font-mono uppercase tracking-[0.2em] text-zinc-600">
+              <p className="mb-2 text-[9px] font-mono uppercase tracking-[0.2em] text-zinc-400">
                 Suggested
               </p>
               <div className="flex flex-wrap gap-1.5">
-                {FEATURED_QA_PAIRS.map((qa) => (
+                {promptError && <p role="status" className="text-sm text-zinc-400">Topics could not load. Close and reopen to try again.</p>}
+                {!prompts.length && !promptError && <p role="status" className="text-sm text-zinc-400">Loading topics…</p>}
+                {prompts.map((qa) => (
                   <button
                     key={qa.question}
                     type="button"

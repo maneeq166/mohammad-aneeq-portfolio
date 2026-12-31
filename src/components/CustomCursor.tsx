@@ -3,7 +3,7 @@ import { motion, useMotionValue, useSpring } from 'motion/react';
 
 function isDesktopCursorDevice(): boolean {
   if (typeof window === 'undefined') return false;
-  return window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches;
+  return window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
 }
 
 export const CustomCursor = () => {
@@ -19,7 +19,7 @@ export const CustomCursor = () => {
   const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+    const mediaQuery = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     const updateCursorSupport = () => setEnableCursor(mediaQuery.matches);
 
     updateCursorSupport();

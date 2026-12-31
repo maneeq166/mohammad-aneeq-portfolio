@@ -13,7 +13,7 @@ export function ConsultationForm() {
 
   // The contact route is lazy-loaded, so the hash target may mount after navigation.
   useEffect(() => {
-    if (hash === '#consultation') {
+    if (hash === '#enquiry' || hash === '#consultation') {
       sectionRef.current?.scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
         block: 'start',
@@ -49,18 +49,17 @@ export function ConsultationForm() {
   }
 
   return (
-    <section ref={sectionRef} id="consultation" aria-labelledby="consultation-heading" className="scroll-mt-28 glass-card rounded-[2rem] border-zinc-800/50 p-6 sm:p-10 lg:p-12">
+    <section ref={sectionRef} id="enquiry" aria-labelledby="enquiry-heading" className="scroll-mt-28 glass-card rounded-[2rem] border-zinc-800/50 p-6 sm:p-10 lg:p-12">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="space-y-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-blue-400">20-minute free consultation</p>
-          <h2 id="consultation-heading" className="font-serif italic text-4xl font-light tracking-tight text-zinc-100 sm:text-5xl">
+          <h2 id="enquiry-heading" className="font-serif italic text-4xl font-light tracking-tight text-zinc-100 sm:text-5xl">
             Have a project in mind?
           </h2>
           <p className="text-lg font-light leading-relaxed text-zinc-400">
             Let's discuss your requirements, technical challenges and potential solutions.
           </p>
           <p className="text-sm leading-relaxed text-zinc-400">
-            Share a few details first. I'll review your enquiry and get back to you to arrange a free consultation.
+            Share a few details first. I'll review your enquiry and get back to you.
           </p>
         </div>
 
@@ -76,7 +75,7 @@ export function ConsultationForm() {
             <input className={fieldClass} name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" />
           </label>
           <label className={labelClass}>
-            <span>Service <span className="font-normal text-zinc-500">(optional)</span></span>
+            <span>Service <span className="font-normal text-zinc-400">(optional)</span></span>
             <span className="relative block">
               <select name="service" className={fieldClass + ' appearance-none pr-10'} defaultValue="">
                 <option value="">Select a service</option>
@@ -94,12 +93,12 @@ export function ConsultationForm() {
             <textarea name="message" className={fieldClass + ' min-h-32 resize-y'} rows={5} required maxLength={3000} placeholder="Tell me a little about your project..." />
           </label>
           <p className="text-xs leading-relaxed text-zinc-400">Your details will be used to respond to your enquiry. Please don't include passwords or confidential information.</p>
-          <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-b from-blue-500 to-blue-700 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/20 ring-inset transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
-            {status === 'sending' ? 'Sending...' : 'Request Free Consultation'}
+          <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-b from-blue-600 to-blue-700 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/20 ring-inset transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+            {status === 'sending' ? 'Sending...' : 'Send Enquiry'}
             <ArrowRight className="h-4 w-4" />
           </button>
           <div role="status" aria-live="polite">
-            {status === 'success' && <p className="text-sm text-emerald-400">Thanks — your enquiry has been sent. I'll review your requirements and get back to you to arrange a consultation.</p>}
+            {status === 'success' && <p className="text-sm text-emerald-400">Thanks — your enquiry has been sent. I'll review your requirements and get back to you.</p>}
             {status === 'error' && <p className="text-sm text-red-400">Your enquiry couldn't be sent. Please try again or <a className="underline" href="mailto:aneeqmohd1233@gmail.com">email me directly</a>.</p>}
           </div>
         </form>

@@ -34,7 +34,7 @@ export const Navbar = memo(() => {
   return (
     <nav className="pointer-events-none fixed top-0 right-0 left-0 z-[100] flex justify-center px-4 pt-5 sm:px-6 sm:pt-6">
       <motion.div
-        initial={{ y: -16, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
         className={`pointer-events-auto relative flex w-full max-w-md items-center justify-between gap-4 rounded-full border px-4 py-2.5 transition-all duration-500 sm:max-w-lg sm:gap-6 sm:px-5 sm:py-3 md:max-w-xl ${

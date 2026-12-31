@@ -7,14 +7,13 @@ import { ExperienceSection } from '../components/ExperienceSection';
 import { EducationSection } from '../components/EducationSection';
 import { SkillsSection } from '../components/SkillsSection';
 import { GitHubActivity } from '../components/GitHubActivity';
-import { MediaSection } from '../components/MediaSection';
 import { ContactSection } from '../components/ContactSection';
 import { Marquee } from '../components/Marquee';
 const SectionWrapper = memo(({ children, number, id }: { children: React.ReactNode, number: string, id?: string }) => (
   <motion.div
     id={id}
-    initial={{ opacity: 0, y: 50 }}
-    whileInView={{ opacity: 1, y: 0 }}
+    initial={{ y: 12 }}
+    whileInView={{ y: 0 }}
     viewport={{ once: true, margin: "-100px" }}
     transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
     className="relative"
@@ -43,7 +42,7 @@ export const Home = () => {
           <div className="max-w-4xl relative z-10 space-y-10">
             <div className="space-y-6">
               <h2 className="font-serif italic text-5xl md:text-7xl font-light text-zinc-100 tracking-tight">
-                Selected <span className="text-zinc-500 not-italic">Works</span>
+                Selected <span className="text-zinc-400 not-italic">Works</span>
               </h2>
               <div className="space-y-6 max-w-2xl">
                 <p className="text-xl md:text-2xl text-zinc-400 font-light leading-relaxed">
@@ -78,7 +77,7 @@ export const Home = () => {
 
       <Marquee text="Full Stack Engineering •" />
 
-      <SectionWrapper number="03" id="experience">
+      <SectionWrapper number="03">
         <ExperienceSection />
       </SectionWrapper>
       
@@ -93,17 +92,13 @@ export const Home = () => {
         </div>
       </SectionWrapper>
 
-      <SectionWrapper number="05" id="activity">
+      <SectionWrapper number="05">
         <GitHubActivity />
       </SectionWrapper>
       
-      <SectionWrapper number="06" id="media">
-        <MediaSection />
-      </SectionWrapper>
-
       <Marquee text="Available for new projects •" speed={30} />
 
-      <SectionWrapper number="07" id="contact">
+      <SectionWrapper number="06">
         <ContactSection />
       </SectionWrapper>
     </div>

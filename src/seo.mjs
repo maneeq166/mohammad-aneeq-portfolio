@@ -3,9 +3,9 @@ export const SITE_URL = 'https://mohammad-aneeq.netlify.app';
 
 export const pages = {
   '/': {
-    title: 'Mohammad Aneeq | Full-Stack Developer',
-    description: 'Mohammad Aneeq, Full-Stack Developer and Software Engineering Intern at Unthinkable Solutions. Explore backend projects, technical skills and experience.',
-    socialDescription: 'Full-stack developer building scalable web applications and backend systems.',
+    title: 'Mohammad Aneeq | Software Engineer',
+    description: 'Mohammad Aneeq, Software Engineering Intern at Unthinkable Solutions and freelance developer. Explore backend systems, full-stack applications and applied AI projects.',
+    socialDescription: 'Software engineer building backend systems, full-stack applications and AI-powered solutions.',
   },
   '/projects': { title: 'Full-Stack & Backend Projects | Mohammad Aneeq', description: 'Explore Mohammad Aneeq’s backend, full-stack and AI engineering projects, including RAG, agentic AI, JamiaConnect, e-commerce, PathPilot and URL Shortener.' },
   '/projects/document-summary-chat-assistant': { title: 'Document Summary & Chat Assistant | Mohammad Aneeq', description: 'Explore a Python and FastAPI document assistant featuring RAG, document summarization, OCR and conversational question answering.', projectName: 'Document Summary and Chat Assistant' },
@@ -48,12 +48,12 @@ export function getStructuredData(pathname) {
     name: 'Mohammad Aneeq',
     url: SITE_URL + '/',
     ...(home ? {
-      description: 'Full-stack developer building scalable web applications and backend systems.',
-      jobTitle: ['Full-Stack Developer', 'Software Engineering Intern'],
+      description: 'Software engineer building backend systems, full-stack applications and AI-powered solutions.',
+      jobTitle: ['Software Engineer', 'Software Engineering Intern'],
       worksFor: { '@type': 'Organization', name: 'Unthinkable Solutions' },
       affiliation: { '@type': 'EducationalOrganization', name: 'BITS Pilani' },
       alumniOf: { '@type': 'EducationalOrganization', name: 'Jamia Millia Islamia' },
-      knowsAbout: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'React', 'Node.js', 'Express', 'Next.js', 'FastAPI', 'Git', 'Docker', 'Linux', 'PostgreSQL', 'Redis', 'MongoDB'],
+      knowsAbout: ['Python', 'C#', 'JavaScript', 'TypeScript', 'SQL', 'React', 'Node.js', 'Express', 'Next.js', 'FastAPI', 'ASP.NET Core', 'Entity Framework Core', 'LangChain', 'RAG', 'MCP', 'FAISS', 'Qdrant', 'Git', 'Docker', 'Linux', 'PostgreSQL', 'SQL Server', 'SQLite', 'MongoDB'],
       sameAs: [
         'https://github.com/maneeq166',
         'https://linkedin.com/in/mohammad-aneeq',

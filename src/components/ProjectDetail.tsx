@@ -81,7 +81,8 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
             <img
               src={project.image}
               alt={project.imageAlt || project.title}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
@@ -162,7 +163,7 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
             </div>
           </div>
           
-          <div className="text-[10px] font-mono text-zinc-600 uppercase tracking-[0.2em]">
+          <div className="text-[10px] font-mono text-zinc-400 uppercase tracking-[0.2em]">
             Copyright © Mohammad Aneeq 2025 All rights Reserved
           </div>
         </div>

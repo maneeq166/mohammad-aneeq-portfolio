@@ -20,12 +20,11 @@ export const AboutMeStacked = memo(() => {
               <div className="space-y-6">
                 <p className="text-2xl md:text-3xl text-zinc-100 font-light leading-snug">
                   Hi, I'm <span className="font-semibold text-white">Mohammad Aneeq</span>, 
-                  a <span className="italic font-serif text-blue-400">full-stack developer</span> building 
-                  scalable web applications.
+                  a <span className="italic font-serif text-blue-400">software engineer</span> building backend systems, full-stack applications and AI-powered solutions.
                 </p>
                 <p className="text-zinc-400 text-lg font-light leading-relaxed">
                   Software Engineering Intern at <span className="text-zinc-300 font-medium">Unthinkable Solutions</span>, 
-                  pursuing a company-sponsored <span className="text-zinc-300 font-medium border-b border-zinc-800">BITS BTech</span>.
+                  pursuing a <span className="text-zinc-300 font-medium border-b border-zinc-800">BTech in Computer Science at BITS Pilani</span>.
                 </p>
               </div>
             </motion.div>

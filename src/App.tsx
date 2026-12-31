@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { CustomCursor } from './components/CustomCursor';
 import { ArrowUp } from 'lucide-react';
@@ -108,7 +108,7 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={location.pathname}
         initial={{ opacity: 0, y: 10 }}
@@ -153,5 +153,5 @@ function AppContent() {
 }
 
 export default function App() {
-  return <Router><AppContent /></Router>;
+  return <Router><MotionConfig reducedMotion="user"><AppContent /></MotionConfig></Router>;
 }

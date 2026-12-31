@@ -9,7 +9,7 @@ export const EducationSection = memo(() => {
       <div className="space-y-16 relative z-10">
         <div className="space-y-4">
           <h2 className="font-serif italic text-4xl md:text-5xl font-light text-zinc-100 tracking-tight">
-            Academic <span className="text-zinc-500 not-italic">Foundation</span>
+            Academic <span className="text-zinc-400 not-italic">Foundation</span>
           </h2>
         </div>
 

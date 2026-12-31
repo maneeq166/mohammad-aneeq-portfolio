@@ -1,10 +1,20 @@
-import { memo, useEffect, useState } from "react";
-import { GitHubCalendar } from "react-github-calendar";
+import { memo, useEffect, useState, useRef, lazy, Suspense } from "react";
+const ContributionCalendar = lazy(() => import("./ContributionCalendar"));
 import { ExternalLink, Github } from "lucide-react";
 import wakatimeLogo from "../assets/wakatime.svg";
 
 export const GitHubActivity = memo(() => {
   const [isMobile, setIsMobile] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
+  const calendarRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!calendarRef.current || typeof IntersectionObserver === "undefined") { setShowCalendar(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setShowCalendar(true); observer.disconnect(); }
+    }, { rootMargin: "250px" });
+    observer.observe(calendarRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 767px)");
@@ -27,7 +37,7 @@ export const GitHubActivity = memo(() => {
         <div className="space-y-4">
           <h2 className="font-serif italic text-5xl md:text-7xl font-light text-zinc-100 tracking-tight">
             Engineering{" "}
-            <span className="text-zinc-500 not-italic">Activity</span>
+            <span className="text-zinc-400 not-italic">Activity</span>
           </h2>
         </div>
 
@@ -53,18 +63,12 @@ export const GitHubActivity = memo(() => {
                     </h3>
                   </div>
                 </div>
-                <ExternalLink className="h-4 w-4 shrink-0 text-zinc-600 group-hover/card:text-zinc-400 transition-colors" />
+                <ExternalLink className="h-4 w-4 shrink-0 text-zinc-400 group-hover/card:text-zinc-400 transition-colors" />
               </div>
 
-              <div className="github-activity-scroll w-full">
-                <GitHubCalendar
-                  username="maneeq166"
-                  colorScheme="dark"
-                  blockSize={isMobile ? 16 : 14}
-                  blockMargin={isMobile ? 5 : 4}
-                  fontSize={isMobile ? 13 : 12}
-                  className="github-activity-calendar w-full text-zinc-400"
-                />
+              <div ref={calendarRef} className="github-activity-scroll w-full min-h-[160px]">
+                {showCalendar ? <Suspense fallback={<p className="text-sm text-zinc-400">Loading contribution data…</p>}><ContributionCalendar isMobile={isMobile} /></Suspense>
+                  : <p className="text-sm text-zinc-400">View recent GitHub activity.</p>}
               </div>
             </a>
 

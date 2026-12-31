@@ -10,7 +10,7 @@ export const ExperienceSection = memo(() => {
       <div className="space-y-20 relative z-10">
         <div className="space-y-4">
           <h2 className="font-serif italic text-5xl md:text-7xl font-light text-zinc-100 tracking-tight">
-            Professional <span className="text-zinc-500 not-italic">Trajectory</span>
+            Professional <span className="text-zinc-400 not-italic">Trajectory</span>
           </h2>
         </div>
 

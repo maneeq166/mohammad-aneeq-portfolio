@@ -7,7 +7,7 @@ import { MagneticButton } from "./ui/magnetic-button";
 
 const WAVE_COLORS = ["#3b82f6", "#60a5fa", "#2563eb", "#93c5fd", "#1d4ed8"];
 const WAVE_GRADIENT = `linear-gradient(125deg, ${WAVE_COLORS.join(", ")})`;
-const WAVE_GRADIENT_INVERSE = `linear-gradient(305deg, ${[...WAVE_COLORS].reverse().join(", ")})`;
+
 
 export const Hero = memo(() => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -20,7 +20,7 @@ export const Hero = memo(() => {
   const mouseYSpring = useSpring(mouseY, springConfig);
 
   const handleMouseMove = (e: MouseEvent) => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     const { left, top, width, height } =
       containerRef.current.getBoundingClientRect();
     const x = (e.clientX - left) / width;
@@ -29,8 +29,8 @@ export const Hero = memo(() => {
     mouseY.set(y);
   };
 
-  const spotlightX = useTransform(mouseXSpring, [0, 1], ["30%", "70%"]);
-  const spotlightY = useTransform(mouseYSpring, [0, 1], ["30%", "70%"]);
+  const spotlightX = useTransform(mouseXSpring, [0, 1], [-160, 160]);
+  const spotlightY = useTransform(mouseYSpring, [0, 1], [-100, 100]);
   const waveTextX = useTransform(mouseXSpring, [0, 1], [-12, 12]);
   const waveTextY = useTransform(mouseYSpring, [0, 1], [-6, 6]);
 
@@ -52,12 +52,12 @@ export const Hero = memo(() => {
 
         <motion.div
           style={{
-            left: spotlightX,
-            top: spotlightY,
+            translateX: spotlightX,
+            translateY: spotlightY,
             x: "-50%",
             y: "-50%",
           }}
-          className="absolute w-[800px] h-[800px] bg-blue-500/5 blur-[160px] rounded-full"
+          className="absolute left-1/2 top-1/2 w-[800px] h-[800px] bg-blue-500/5 blur-[160px] rounded-full"
         />
 
         <div className="absolute inset-0 opacity-[0.02] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:80px_80px]" />
@@ -65,7 +65,7 @@ export const Hero = memo(() => {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
           className="group relative overflow-hidden rounded-2xl border border-zinc-800/50 px-5 py-12 transition-colors duration-700 hover:border-zinc-700/80 sm:px-10 sm:py-16 md:px-16 md:py-20 lg:px-24 lg:py-24"
@@ -85,28 +85,22 @@ export const Hero = memo(() => {
                     y: waveTextY,
                   }}
                 >
-                  Full-Stack Developer
+                  Software Engineer
                 </motion.span>
               </h1>
             </div>
 
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="hero-wave-text mx-auto mt-8 max-w-2xl bg-clip-text text-base font-light leading-relaxed text-transparent md:text-lg"
-              style={{
-                backgroundImage: WAVE_GRADIENT_INVERSE,
-                x: waveTextX,
-                y: waveTextY,
-              }}
+              className="mx-auto mt-8 max-w-2xl text-base font-light leading-relaxed text-zinc-300 md:text-lg"
             >
-              I build scalable web applications and backend systems using modern
-              technologies.
+              I build backend systems, full-stack applications and AI-powered solutions.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
               className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap sm:items-start"
@@ -114,15 +108,13 @@ export const Hero = memo(() => {
               <div className="flex flex-col items-center gap-3">
                 <MagneticButton strength={0.35} maxDistance={48}>
                   <Link
-                    to="/contact#consultation"
-                    aria-describedby="consultation-offer"
-                    className="inline-flex min-h-11 w-52 items-center justify-center gap-2 rounded-xl bg-linear-to-b from-blue-500 to-blue-700 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/20 ring-inset transition-transform duration-150 active:scale-[0.98] sm:w-auto"
+                    to="/contact#enquiry"
+                    className="inline-flex min-h-11 w-52 items-center justify-center gap-2 rounded-xl bg-linear-to-b from-blue-600 to-blue-700 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/20 ring-inset transition-transform duration-150 active:scale-[0.98] sm:w-auto"
                   >
                     Discuss Your Project
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </MagneticButton>
-                <p id="consultation-offer" className="font-mono text-[10px] tracking-wide text-zinc-400">20-minute free consultation</p>
               </div>
               <MagneticButton strength={0.25} maxDistance={40}>
                 <Link
@@ -149,7 +141,7 @@ export const Hero = memo(() => {
         className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-4 text-center sm:flex"
       >
         <div className="h-12 w-px bg-linear-to-b from-zinc-800 to-transparent" />
-        <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-600">
+        <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
           Scroll to explore
         </span>
       </motion.div>

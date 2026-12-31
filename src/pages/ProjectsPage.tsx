@@ -99,7 +99,7 @@ export const ProjectsPage = () => {
             </div>
           </div>
           
-          <div className="text-[10px] font-mono text-zinc-600 uppercase tracking-[0.2em]">
+          <div className="text-[10px] font-mono text-zinc-400 uppercase tracking-[0.2em]">
             Copyright © Mohammad Aneeq 2025 All rights Reserved
           </div>
         </div>

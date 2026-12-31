@@ -6,7 +6,7 @@ export const QA_PAIRS = [
   },
   {
     question: "What are you currently working on?",
-    answer: "I'm working across backend engineering, .NET, Python and applied AI systems while pursuing my BTech at BITS Pilani. My projects include a document summarization and chat assistant and a retail support agent.",
+    answer: "I've been a Software Engineering Intern since June 2026, working across backend engineering, .NET, Python and applied AI while pursuing my BTech in Computer Science at BITS Pilani. My projects include a document summarization and chat assistant and a retail support agent.",
     featured: true,
   },
   {
@@ -71,7 +71,7 @@ export const QA_PAIRS = [
   },
   {
     question: "What freelance experience do you have?",
-    answer: "Since 2023, I've delivered Node.js image-generation bots for Discord and Slack, frontend projects for agencies, and MERN-based e-commerce and hospital management applications.",
+    answer: "Since 2023, I've delivered 2+ Node.js image-generation bots for Discord and Slack, 4+ React frontend projects for agencies, and MERN-based e-commerce and hospital management applications.",
     featured: true,
   },
   {

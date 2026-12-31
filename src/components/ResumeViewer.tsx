@@ -32,7 +32,7 @@ export const ResumeViewer = memo(({
           </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-zinc-200">{title}</p>
-            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-600">
+            <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400">
               PDF · Page fit
             </p>
           </div>
@@ -55,7 +55,7 @@ export const ResumeViewer = memo(({
             download
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="inline-flex min-h-9 flex-1 items-center justify-center gap-2 rounded-xl bg-linear-to-b from-blue-500 to-blue-700 px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.18em] text-white ring-1 ring-white/20 ring-inset transition-colors hover:from-blue-400 hover:to-blue-600 sm:flex-none"
+            className="inline-flex min-h-9 flex-1 items-center justify-center gap-2 rounded-xl bg-linear-to-b from-blue-600 to-blue-700 px-3.5 py-2 text-[10px] font-mono uppercase tracking-[0.18em] text-white ring-1 ring-white/20 ring-inset transition-colors hover:from-blue-600 hover:to-blue-700 sm:flex-none"
           >
             <Download className="h-3.5 w-3.5" />
             Download
@@ -69,7 +69,7 @@ export const ResumeViewer = memo(({
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="flex flex-col items-center gap-4">
               <div className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
-              <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-600">
+              <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400">
                 Loading document
               </span>
             </div>

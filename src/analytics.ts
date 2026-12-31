@@ -12,7 +12,7 @@ export function startAnalytics() {
   }
 
   // Load separately from the main application bundle, without delaying rendering.
-  void import('posthog-js').then(({ default: posthog }) => {
+  const initialize = () => void import('posthog-js').then(({ default: posthog }) => {
     posthog.init(token, {
       api_host: host,
       defaults: '2026-08-30',
@@ -33,4 +33,6 @@ export function startAnalytics() {
   }).catch(() => {
     if (import.meta.env.DEV) console.warn('PostHog could not initialize.');
   });
+  if ('requestIdleCallback' in window) window.requestIdleCallback(initialize, { timeout: 1500 });
+  else setTimeout(initialize, 0);
 }

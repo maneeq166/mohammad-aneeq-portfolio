@@ -18,7 +18,7 @@ export const ResumePage = () => {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-600 transition-colors hover:text-zinc-300"
+              className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-400 transition-colors hover:text-zinc-300"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to home
@@ -37,7 +37,7 @@ export const ResumePage = () => {
               </p>
               <h1 className="font-serif text-3xl font-light italic tracking-tight text-zinc-100 sm:text-4xl md:text-5xl">
                 Professional{' '}
-                <span className="text-zinc-500 not-italic">Resume</span>
+                <span className="text-zinc-400 not-italic">Resume</span>
               </h1>
             </div>
             <Link

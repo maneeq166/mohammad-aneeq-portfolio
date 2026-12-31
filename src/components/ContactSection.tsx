@@ -1,6 +1,34 @@
 import { PortfolioFooter } from './PortfolioFooter';
-import { memo, type ReactNode } from 'react';
-import { Mail, Github, Linkedin } from 'lucide-react';
+import { memo, useEffect, useState, type ReactNode } from 'react';
+import { Check, Copy, Mail, Github, Linkedin } from 'lucide-react';
+
+const email = 'aneeqmohd1233@gmail.com';
+
+function CopyEmail() {
+  const [result, setResult] = useState('');
+  useEffect(() => {
+    if (!result) return;
+    const handle = setTimeout(() => setResult(''), 3000);
+    return () => clearTimeout(handle);
+  }, [result]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setResult('Copied');
+    } catch {
+      setResult(email);
+    }
+  }
+
+  return <>
+    <button type="button" onClick={copy} aria-label="Copy email address" title="Copy email address"
+      className="size-10 mr-4 inline-grid place-items-center shrink-0 rounded-xl border border-blue-300/20 text-blue-200 hover:bg-blue-400/15">
+      {result === 'Copied' ? <Check size={18} /> : <Copy size={17} />}
+    </button>
+    <span role="status" className="absolute left-5 bottom-2 text-xs select-all text-blue-200">{result}</span>
+  </>;
+}
 
 export const ContactSection = memo(({ children }: { children?: ReactNode }) => {
   return (
@@ -19,17 +47,18 @@ export const ContactSection = memo(({ children }: { children?: ReactNode }) => {
           </div>
           
           <div className="flex flex-col gap-8 w-full lg:w-96 lg:shrink-0">
-            <a 
-              href="mailto:aneeqmohd1233@gmail.com" 
-              className="group flex items-center justify-between p-8 glass-card rounded-[2rem] border-zinc-800/50 hover:text-blue-200 transition-all duration-500"
-            >
+            <div className="relative flex items-center glass-card rounded-[2rem]">
+            <a href={'mailto:' + email}
+              className="group flex flex-1 items-center justify-between gap-2 py-8 pl-5 pr-3 sm:pl-8 hover:text-blue-200 transition-colors">
               <div className="space-y-1">
                 <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 group-hover:text-blue-200">Contact</p>
                 <p className="text-xl font-medium">Send an Email</p>
               </div>
               <Mail className="w-6 h-6 text-blue-300 group-hover:rotate-[-45deg] transition-transform" />
             </a>
-            
+            <CopyEmail />
+            </div>
+
             <div className="grid grid-cols-2 gap-4">
               <a 
                 href="https://github.com/maneeq166" 

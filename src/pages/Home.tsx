@@ -1,3 +1,6 @@
+import { ProjectLink } from '../components/ProjectLink';
+import { reveal } from '../components/reveal';
+import { motion } from 'motion/react';
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -29,15 +32,10 @@ function FeaturedProjects() {
   }, [key, navigation]);
   return (
     <ul className="divide-y divide-blue-300/15">
-      {featured.map(project => (
-        <li key={project.id}>
-          <Link to={'/projects/' + project.id} state={{ fromProjects: true }}
-            id={'featured-' + project.id}
-            onClick={event => {
-              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-                lastFeatured = { key, id: project.id };
-              }
-            }}
+      {featured.map((project, index) => (
+        <motion.li key={project.id} {...reveal(index)}>
+          <ProjectLink project={project} id={'featured-' + project.id}
+            remember={() => { lastFeatured = { key, id: project.id }; }}
             className="group flex items-center gap-4 py-5">
             <img src={project.image} loading="lazy" decoding="async" width="56" height="56" alt=""
               className="size-14 shrink-0 rounded-xl border border-blue-300/20 object-cover" />
@@ -46,8 +44,8 @@ function FeaturedProjects() {
               <p className="mt-1 text-sm text-zinc-400">{project.tags.slice(0, 3).join(' · ')}</p>
             </div>
             <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-blue-300 transition-transform group-hover:-translate-y-0.5" />
-          </Link>
-        </li>
+          </ProjectLink>
+        </motion.li>
       ))}
     </ul>
   );
@@ -71,7 +69,7 @@ export const Home = () => (
       </div>
       <FeaturedProjects />
     </section>
-    <Marquee text="Full-Stack Engineering •" />
+    <Marquee variant="tech" />
     <ExperienceSection />
     <div id="foundation" className="border-y border-blue-300/10">
       <div className="foundation-layout mx-auto grid max-w-7xl lg:grid-cols-[0.9fr_1.1fr]">
@@ -80,7 +78,7 @@ export const Home = () => (
       </div>
     </div>
     <GitHubActivity />
-    <Marquee text="Available for new projects •" speed={30} />
+    <Marquee variant="services" />
     <ContactSection />
   </div>
 );

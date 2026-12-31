@@ -12,6 +12,7 @@ export const Navbar = memo(() => {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const [scrolled, setScrolled] = useState(false);
+  const [section, setSection] = useState('');
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -20,14 +21,36 @@ export const Navbar = memo(() => {
   });
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 40);
+      if (!isHome) return;
+      const line = window.innerHeight * 0.4;
+      const current = navItems.find(({hash}) => {
+        const bounds = document.getElementById(hash.slice(1))?.getBoundingClientRect();
+        if (!bounds) return false;
+        return (bounds.top <= line && bounds.bottom >= line) ||
+          (hash === '#contact' && bounds.bottom <= window.innerHeight + 2);
+      });
+      setSection(current?.hash ?? '');
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener('scroll', schedule, {passive: true});
+    window.addEventListener('resize', schedule);
+    schedule();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [isHome]);
 
   const isActive = (path: string, hash?: string) => {
-    if (isHome && hash) return location.hash === hash;
+    if (isHome && hash) return section === hash;
     return location.pathname.replace(/\/+$/, '') === path;
   };
 
@@ -39,7 +62,7 @@ export const Navbar = memo(() => {
         transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
         className={`pointer-events-auto relative flex w-full max-w-md items-center justify-between gap-1 rounded-full border px-2 min-[380px]:px-4 py-2.5 transition-all duration-500 sm:max-w-lg sm:gap-6 sm:px-5 sm:py-3 md:max-w-xl ${
           scrolled
-            ? 'border-zinc-800/90 bg-zinc-950/85 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.65)] backdrop-blur-2xl'
+            ? 'border-zinc-800/90 bg-zinc-950/95 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.65)] backdrop-blur-2xl'
             : 'border-zinc-800/40 bg-zinc-950/30 backdrop-blur-md'
         }`}
       >
@@ -62,10 +85,11 @@ export const Navbar = memo(() => {
             return (
               <Link
                 key={item.name}
+                aria-current={active ? (isHome ? 'location' : 'page') : undefined}
                 to={isHome && item.hash ? item.hash : item.path}
-                className={`relative rounded-full px-1.5 min-[380px]:px-2.5 py-2 text-[10px] font-mono uppercase tracking-[0.1em] transition-all duration-300 sm:px-3.5 sm:py-2 sm:text-[10px] sm:tracking-[0.22em] ${
+                className={`relative isolate rounded-full px-1.5 min-[380px]:px-2.5 py-2 text-[10px] font-mono uppercase tracking-[0.1em] transition-all duration-300 sm:px-3.5 sm:py-2 sm:text-[10px] sm:tracking-[0.22em] ${
                   active
-                    ? 'bg-blue-500/10 text-blue-400'
+                    ? 'text-blue-300'
                     : 'text-zinc-300 hover:bg-zinc-900/60 hover:text-zinc-100'
                 }`}
               >
@@ -73,7 +97,7 @@ export const Navbar = memo(() => {
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-full border border-blue-500/20 bg-blue-500/5"
+                    className="absolute inset-0 -z-10 rounded-full border border-blue-500/20 bg-blue-500/15"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}

@@ -145,27 +145,14 @@ a.glass-card:is(:hover, :focus-visible) {
   scrollbar-color: #27272a transparent;
 }
 
+/* The keyboard-accessible outer region owns horizontal scrolling. */
 .github-activity-calendar {
   width: max-content !important;
+  max-width: none !important;
   min-width: 100%;
 }
-
 .github-activity-calendar .react-activity-calendar__scroll-container {
-  overflow-x: auto !important;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #27272a transparent;
-}
-
-.github-activity-calendar .react-activity-calendar__calendar {
-  width: max-content;
-  height: auto;
-}
-
-@media (max-width: 767px) {
-  .github-activity-calendar {
-    min-width: 58rem;
-  }
+  overflow: visible !important;
 }
 
 ::-webkit-scrollbar {
@@ -333,4 +320,119 @@ a.glass-card:is(:hover, :focus-visible) {
   .marquee-track { animation: none !important; }
   .marquee-control { display: none; }
   .hero-wave-text { animation: none; }
+}
+
+.name-reveal { display: block; overflow: hidden; padding-block: .1em; margin-block: -.1em; }
+.name-reveal > span { display: block; }
+
+/* Shared feedback and project previews */
+button, a.primary-action { transition-duration: 150ms; }
+button:not(:disabled):active, .primary-action:active { scale: .98; }
+.project-link img, .project-link svg, .media-link svg, .primary-action svg {
+  transition: transform .2s, translate .2s, scale .2s, box-shadow .2s;
+}
+.project-link:is(:hover,:focus-visible) img {
+  scale: 1.055;
+  box-shadow: 0 3px 24px #3b82f645;
+}
+.project-link:is(:hover,:focus-visible) h3 { color: #bfdbfe; }
+.project-link:is(:hover,:focus-visible) svg, .media-link:is(:hover,:focus-visible) svg { translate: 2px -1px; }
+.project-link.glass-card:is(:hover,:focus-visible) { box-shadow: 0 6px 28px #2563eb20; }
+.primary-action:is(:hover,:focus-visible) .lucide-arrow-right { translate: 3px; }
+.enquiry-field { transition: box-shadow .2s, border-color .2s; }
+.enquiry-field:focus { border-color: #78adff; box-shadow: 0 0 0 3px #2563eb26; }
+.activity-card:is(:hover,:focus-visible) { box-shadow: 0 8px 28px #2563eb18; }
+.github-activity-scroll:focus-visible { outline: 2px solid #60a5fa; outline-offset: 4px; }
+.github-activity-scroll [data-selected] { stroke: white !important; stroke-width: 2px !important; }
+.bio-accent { background: linear-gradient(#75adff90, #75adff90) bottom left / 100% 1px no-repeat; }
+.education-card { transition: translate .25s, border-color .25s, box-shadow .25s; }
+.education-card:hover {
+  background: linear-gradient(125deg,#11223c,#0c111a) padding-box,
+              linear-gradient(120deg,#81baff,#3b82f636 65%,#568aff88) border-box;
+  border-color: transparent;
+  box-shadow: 0 12px 30px #0003;
+}
+.current-dot {
+  display: inline-block;
+  margin-right: .6rem;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #93c5fd;
+  box-shadow: 0 0 0 4px #3b82f629, 0 0 12px #60a5fa99;
+}
+
+/* Technology and services */
+.tech-chip { transition: border-color .2s, background-color .2s; }
+.tech-chip:hover { border-color: #93c5fd66; background-color: #3b82f61a; }
+.tech-mark, .skill-symbol {
+  flex: none;
+  display: inline-block;
+  width: 1rem; height: 1rem;
+  color: #a8ccff;
+  transition: filter .2s, opacity .2s;
+}
+.tech-mark {
+  background-image: url(/technology.png);
+  background-repeat: no-repeat;
+  filter: grayscale(1) brightness(1.8);
+  opacity: .88;
+}
+.tech-chip:hover .tech-mark, .tech-tag:hover .tech-mark { filter: none; opacity: 1; }
+.tech-mark:is([data-brand="Express"],[data-brand="MCP"],[data-brand="Render"],[data-brand="Socket.io"],[data-brand="Vercel"],[data-brand="JWT"],[data-brand="Razorpay"]) {
+  filter: brightness(0) invert(1) !important;
+}
+.tech-mark[data-brand="Next.js"] { border-radius: 50%; background-color: white; box-shadow: 0 0 0 1px #bcd9ff88; }
+.banner-window { width: calc(100% - 3rem); overflow: hidden; mask-image: linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+.banner-item {
+  display: inline-flex; align-items:center; gap:.7rem;
+  font: 500 .75rem/1.6 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #c4d6ec;
+  transition: color .2s;
+}
+.banner-item::after { content: '✦'; margin: 0 clamp(1.25rem,2.5vw,4rem); font-size: 1rem; color:#76afff; text-shadow: 0 0 10px #3388ffcc; }
+.banner-item .tech-mark { width: 1.25rem; height: 1.25rem; }
+.banner-item:hover { color:#86baff; }
+.banner-item:hover .tech-mark { filter: brightness(0) saturate(100%) invert(73%) sepia(43%) saturate(1213%) hue-rotate(181deg); }
+@media (hover:hover) {
+  .banner-window:hover .marquee-track { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-window, .marquee-track { width: 100%; mask-image:none; }
+  .banner-set { width:100%; flex-wrap:wrap; justify-content:center; gap: .75rem 1.5rem; padding:0 1rem; }
+  .banner-set ~ .banner-set, .banner-item::after { display:none; }
+  .banner-item { font-size:.68rem; white-space:normal; }
+  .project-link img, .project-link svg, .media-link svg, .primary-action svg { scale: 1 !important; translate: none !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes name-in {
+    from { transform: translateY(110%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes edge-light {
+    from { transform: translateX(-50%); opacity: 0; }
+    12%,88% { opacity: 1; }
+    to { transform: translateX(50%); opacity: 0; }
+  }
+  @keyframes appear { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .name-reveal > span { animation: name-in .8s cubic-bezier(.22,.8,.2,1); }
+  .hero-frame::before, .hero-frame::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent 42%, #98cdff, transparent 58%);
+    animation: edge-light 2.1s .25s ease-in-out;
+  }
+  .hero-frame::before { top: 0; }
+  .hero-frame::after { bottom: 0; animation-direction: reverse; animation-delay: 2.35s; }
+  .project-preview { animation:appear .2s .16s backwards; }
+  .assistant-prompt, .sent-check { animation:appear .2s backwards; }
+  .assistant-prompt:hover, .assistant-prompt:focus-visible { border-color:#5899e6; color:#bfdbfe; }
+  .education-card:hover, .activity-card:is(:hover,:focus-visible) { translate:0 -3px; }
 }

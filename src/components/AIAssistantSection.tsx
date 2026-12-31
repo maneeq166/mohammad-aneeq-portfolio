@@ -46,33 +46,17 @@ function formatMessage(text: string): React.ReactNode {
   });
 }
 
-const TypingIndicator = () => (
-  <div className="flex items-center gap-1 px-4 py-3">
-    {[0, 1, 2].map((i) => (
-      <motion.span
-        key={i}
-        className="h-1.5 w-1.5 rounded-full bg-zinc-500"
-        animate={{ opacity: [0.35, 1, 0.35], y: [0, -3, 0] }}
-        transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }}
-      />
-    ))}
-  </div>
-);
-
 export const AIAssistantSection = memo(() => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
-  const [isTyping, setIsTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const restoreFocus = useRef(false);
   const [prompts, setPrompts] = useState<Prompt[]>([]);
   const [promptError, setPromptError] = useState(false);
-  const clearTimer = () => { if (timer.current !== null) clearTimeout(timer.current); timer.current = null; };
   const close = useCallback(() => {
-    restoreFocus.current = true; clearTimer(); setIsOpen(false);
+    restoreFocus.current = true; setIsOpen(false);
   }, []);
   useEffect(() => {
     if (isOpen) {
@@ -91,7 +75,6 @@ export const AIAssistantSection = memo(() => {
       .catch(() => { if (active) setPromptError(true); });
     return () => { active = false; };
   }, [isOpen]);
-  useEffect(() => () => clearTimer(), []);
 
   const scrollToBottom = useCallback(() => {
     requestAnimationFrame(() => {
@@ -104,37 +87,19 @@ export const AIAssistantSection = memo(() => {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages, isTyping, scrollToBottom]);
+  }, [messages, scrollToBottom]);
 
   useEffect(() => {
     if (!isOpen) {
       setMessages([]);
-      setIsTyping(false);
     }
   }, [isOpen]);
 
-  const handlePrompt = useCallback(
-    (question: string, answer: string) => {
-      if (isTyping) return;
-
-      setMessages((prev) => [...prev, { role: 'user', content: question }]);
-      setIsTyping(true);
-
-      const delay = 500 + Math.random() * 400;
-      timer.current = setTimeout(() => {
-        timer.current = null;
-        setIsTyping(false);
-        setMessages((prev) => [...prev, { role: 'assistant', content: answer }]);
-      }, delay);
-    },
-    [isTyping]
-  );
-
-  const handleReset = () => {
-    clearTimer();
-    setMessages([]);
-    setIsTyping(false);
+  const handlePrompt = (question: string, answer: string) => {
+    setMessages(prev => [...prev, { role: 'user', content: question }, { role: 'assistant', content: answer }]);
   };
+
+  const handleReset = () => setMessages([]);
 
   const hasConversation = messages.length > 0;
 
@@ -168,12 +133,12 @@ export const AIAssistantSection = memo(() => {
         {isOpen && (
           <motion.div
             role="dialog" aria-modal="false" aria-labelledby="portfolio-assistant-heading"
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
+            initial={{ opacity: 0, y: 16, scale: 0.84 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            exit={{ opacity: 0, y: 16, scale: 0.84 }}
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
             className="fixed bottom-6 right-6 z-[100] flex w-[calc(100vw-3rem)] max-w-[400px] flex-col overflow-hidden rounded-2xl border border-zinc-800/80 bg-[#050505] shadow-[0_24px_80px_-20px_rgba(0,0,0,0.85)] sm:bottom-8 sm:right-8"
-            style={{ maxHeight: 'min(560px, calc(100vh - 6rem))' }}
+            style={{ transformOrigin: 'bottom right', maxHeight: 'min(560px, calc(100vh - 6rem))' }}
           >
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-blue-500/30 to-transparent" />
 
@@ -216,7 +181,7 @@ export const AIAssistantSection = memo(() => {
               role="log" aria-live="polite" aria-relevant="additions text"
               className="flex-1 space-y-3 overflow-y-auto px-4 py-4 sm:px-5"
             >
-              {!hasConversation && !isTyping && (
+              {!hasConversation && (
                 <div className="rounded-xl border border-zinc-800/50 bg-zinc-900/30 px-4 py-3.5">
                   <p className="text-sm font-light leading-relaxed text-zinc-400">
                     Select a topic to learn about my projects, technical skills or availability.
@@ -230,7 +195,7 @@ export const AIAssistantSection = memo(() => {
                     key={`${msg.role}-${i}-${msg.content.slice(0, 24)}`}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+                    transition={{ duration: 0.25, delay: msg.role === 'assistant' ? 0.06 : 0, ease: [0.23, 1, 0.32, 1] }}
                     className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
@@ -248,17 +213,7 @@ export const AIAssistantSection = memo(() => {
                 ))}
               </AnimatePresence>
 
-              {isTyping && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex justify-start"
-                >
-                  <div className="rounded-2xl rounded-tl-md border border-zinc-800/70 bg-zinc-900/60">
-                    <TypingIndicator />
-                  </div>
-                </motion.div>
-              )}
+
             </div>
 
             {/* Suggested prompts */}
@@ -269,13 +224,13 @@ export const AIAssistantSection = memo(() => {
               <div className="flex flex-wrap gap-1.5">
                 {promptError && <p role="status" className="text-sm text-zinc-400">Topics could not load. Close and reopen to try again.</p>}
                 {!prompts.length && !promptError && <p role="status" className="text-sm text-zinc-400">Loading topics…</p>}
-                {prompts.map((qa) => (
+                {prompts.map((qa, i) => (
                   <button
                     key={qa.question}
+                    style={{animationDelay: i * 60 + 'ms'}}
                     type="button"
-                    disabled={isTyping}
                     onClick={() => handlePrompt(qa.question, qa.answer)}
-                    className="rounded-full border border-zinc-800/70 bg-zinc-900/40 px-3 py-1.5 text-[11px] text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="assistant-prompt rounded-full border border-zinc-800/70 bg-zinc-900/40 px-3 py-1.5 text-[11px] text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {PROMPT_LABELS[qa.question] ?? qa.question}
                   </button>

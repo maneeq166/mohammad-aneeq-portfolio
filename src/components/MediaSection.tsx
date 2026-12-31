@@ -35,7 +35,7 @@ export const MediaSection = memo(({ showAll = false }: MediaSectionProps) => {
                   href={movie.link} 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-6 glass-card rounded-3xl border-zinc-800/50 hover:bg-zinc-900/60 hover:border-blue-500/30 transition-all group"
+                  className="flex items-center justify-between p-6 media-link glass-card rounded-3xl border-zinc-800/50 hover:bg-zinc-900/60 hover:border-blue-500/30 transition-all group"
                 >
                   <span className="text-sm font-light text-zinc-400 group-hover:text-zinc-100 transition-colors truncate pr-4">{movie.title}</span>
                   <ExternalLink className="w-4 h-4 text-zinc-400 group-hover:text-blue-500 transition-colors shrink-0" />
@@ -53,7 +53,7 @@ export const MediaSection = memo(({ showAll = false }: MediaSectionProps) => {
                   href={song.link} 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-6 glass-card rounded-3xl border-zinc-800/50 hover:bg-zinc-900/60 hover:border-blue-500/30 transition-all group"
+                  className="flex items-center justify-between p-6 media-link glass-card rounded-3xl border-zinc-800/50 hover:bg-zinc-900/60 hover:border-blue-500/30 transition-all group"
                 >
                   <span className="text-sm font-light text-zinc-400 group-hover:text-zinc-100 transition-colors truncate pr-4">{song.title}</span>
                   <Play className="w-4 h-4 text-zinc-400 group-hover:text-blue-500 transition-colors shrink-0" />

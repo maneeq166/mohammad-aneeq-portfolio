@@ -77,7 +77,7 @@ export const Hero = memo(() => {
           <div className="flex flex-col items-center text-center">
             <div className="space-y-5">
               <h1 className="font-serif text-[clamp(2.05rem,10.5vw,3rem)] font-light italic leading-[1.05] tracking-tight text-zinc-100 sm:text-6xl md:text-7xl lg:text-8xl">
-                Mohammad Aneeq{' '}
+                <span className="name-reveal"><span>Mohammad Aneeq</span></span>{' '}
                 <motion.span
                   className="hero-wave-text mt-3 block bg-clip-text font-instrument-serif text-[clamp(1.9rem,9vw,2.25rem)] font-normal not-italic tracking-tight text-transparent sm:text-5xl md:text-6xl lg:text-7xl"
                   style={{

@@ -1,0 +1,61 @@
+Institution and employer marks
+https://www.bits-pilani.ac.in/wp-content/uploads/cropped-favicon-1-192x192.png
+https://jmi.ac.in/assets/images/logo/favicon.svg
+https://www.unthinkable.co/assets/apple-touch-icon.png
+
+Technology icons (ordered left to right in technology.png)
+https://cdn.simpleicons.org/cloudinary
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg
+https://cdn.simpleicons.org/jsonwebtokens
+https://cdn.simpleicons.org/langchain
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg
+https://cdn.simpleicons.org/modelcontextprotocol
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg
+https://cdn.simpleicons.org/qdrant
+https://cdn.simpleicons.org/razorpay
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg
+https://cdn.simpleicons.org/render
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/socketio/socketio-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg
+https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg
+
+All trademarks belong to their respective owners.
+Simple Icons: https://github.com/simple-icons/simple-icons (CC0)
+Devicon:
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

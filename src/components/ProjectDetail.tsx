@@ -1,7 +1,10 @@
 import { PortfolioFooter } from './PortfolioFooter';
 import { memo, useEffect, useRef, useCallback } from 'react';
 import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { TechMark } from './TechMark';
+import { enterProject } from './ProjectLink';
+import { reveal } from './reveal';
+import { motion, useScroll } from 'motion/react';
 import { 
   Github, 
   ExternalLink,
@@ -10,9 +13,15 @@ import {
 import { PROJECTS, Project } from '../constants';
 
 export const ProjectDetail = memo(({ project, onClose }: { project: Project; onClose: () => void }) => {
+  const { state } = useLocation();
+  const index = PROJECTS.indexOf(project);
+  const adjacent = [PROJECTS.at(index - 1)!, PROJECTS[(index + 1) % PROJECTS.length]];
+  const image = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({top: 0, behavior: 'instant'});
+    if (image.current) enterProject(project.id, image.current);
     heading.current?.focus({ preventScroll: true });
     function handleEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') onClose();
@@ -30,6 +39,7 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
     >
       {/* Top Navigation Bar */}
       <div className="sticky top-0 z-20 bg-[#050505]/80 backdrop-blur-md border-b border-zinc-800/50">
+        <motion.div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-blue-400" style={{scaleX: scrollYProgress}} />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 min-h-16 py-3 flex flex-wrap gap-3 items-center justify-between">
           <button 
             onClick={onClose}
@@ -78,7 +88,7 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
             {project.title}
           </h1>
           
-          <div className="aspect-video rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800/50 shadow-2xl">
+          <div ref={image} className="origin-top-left aspect-video rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800/50 shadow-2xl">
             <img
               src={project.image}
               alt={project.imageAlt || project.title}
@@ -110,11 +120,11 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
         <section className="space-y-6">
           <h2 className="text-2xl font-medium text-blue-200">Tech Stack</h2>
           <ul className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {project.tags.map(tag => (
-              <li key={tag} className="flex items-center gap-3 text-zinc-400 group">
-                <div className="w-1.5 h-1.5 rounded-full bg-blue-500/50 group-hover:bg-blue-400 transition-colors" />
+            {project.tags.map((tag, i) => (
+              <motion.li {...reveal(i)} key={tag} className="tech-tag flex items-center gap-3 text-zinc-400 group">
+                <TechMark name={tag} />
                 <span className="text-sm font-light group-hover:text-zinc-200 transition-colors">{tag}</span>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </section>
@@ -140,6 +150,15 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
           </p>
         </section>
 
+        <nav aria-label="Browse projects" className="grid gap-3 sm:grid-cols-2">
+          {adjacent.map((item, i) => (
+            <Link key={item.id} to={'/projects/' + item.id} replace state={state}
+              className={'glass-card rounded-2xl p-5 ' + (i ? 'text-right' : '')}>
+              <span className="block mb-2 text-xs font-mono text-blue-300">{i ? 'Next project →' : '← Previous project'}</span>
+              {item.title}
+            </Link>
+          ))}
+        </nav>
         <PortfolioFooter />
       </div>
     </motion.div>

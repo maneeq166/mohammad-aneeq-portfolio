@@ -103,7 +103,7 @@ export const ResumeViewer = memo(({
                   download
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-500 px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.18em] text-white transition-colors hover:bg-blue-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-[10px] font-mono uppercase tracking-[0.18em] text-white transition-colors hover:bg-blue-600"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Download
@@ -115,7 +115,7 @@ export const ResumeViewer = memo(({
           <iframe
             src={pdfSrc}
             title={title}
-            className={`absolute inset-0 h-full w-full border-0 ${loaded ? 'block' : 'hidden'}`}
+            className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-250 ${loaded ? 'opacity-100' : 'invisible opacity-0'}`}
             onLoad={() => setLoaded(true)}
             onError={() => setLoadError(true)}
           />

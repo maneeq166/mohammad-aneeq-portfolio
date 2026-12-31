@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, LoaderCircle } from 'lucide-react';
 
-const fieldClass = 'block min-h-11 w-full min-w-0 rounded-xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-base text-zinc-100 placeholder:text-zinc-400 transition-colors focus:border-blue-500/70 focus:outline-none focus:ring-1 focus:ring-blue-500/50 sm:text-sm';
+const fieldClass = 'enquiry-field block min-h-11 w-full min-w-0 rounded-xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-base text-zinc-100 placeholder:text-zinc-400 transition-colors focus:border-blue-500/70 focus:outline-none focus:ring-1 focus:ring-blue-500/50 sm:text-sm';
 const labelClass = 'flex min-w-0 flex-col gap-2 text-sm font-medium text-zinc-300';
 
 export function ConsultationForm() {
@@ -95,10 +95,10 @@ export function ConsultationForm() {
           <p className="text-xs leading-relaxed text-zinc-400">Your details will be used to respond to your enquiry. Please do not include passwords or confidential information.</p>
           <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl primary-action bg-linear-to-b from-blue-600 to-blue-700 px-5 py-2.5 text-sm font-medium text-white ring-1 ring-white/20 ring-inset transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
             {status === 'sending' ? 'Sending...' : 'Send Enquiry'}
-            <ArrowRight className="h-4 w-4" />
+            {status === 'sending' ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" size={16} /> : <ArrowRight size={16} />}
           </button>
           <div role="status" aria-live="polite">
-            {status === 'success' && <p className="text-sm text-emerald-400">Thank you. Your enquiry has been sent.</p>}
+            {status === 'success' && <p className="flex items-center gap-2 text-sm text-emerald-400"><Check className="sent-check" size={18} aria-hidden="true" />Thank you. Your enquiry has been sent.</p>}
             {status === 'error' && <p className="text-sm text-red-400">Your enquiry could not be sent. Please try again or <a className="underline" href="mailto:aneeqmohd1233@gmail.com">email me directly</a>.</p>}
           </div>
         </form>

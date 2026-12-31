@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { ActivityCalendar, type Activity } from 'react-activity-calendar';
 const CACHE_KEY = 'portfolio-github-contributions-v1';
 const TTL = 24 * 60 * 60 * 1000;
@@ -53,9 +53,58 @@ export default function ContributionCalendar({ isMobile }: { isMobile: boolean }
   }, []);
   if (!cache && status === 'error') return <p className="text-sm text-zinc-400">Contribution data temporarily unavailable. View my GitHub profile for recent activity.</p>;
   return <>
-    <ActivityCalendar data={cache?.data || []} loading={!cache} colorScheme="dark" theme={theme}
+    {cache ? <CalendarExplorer data={cache.data} isMobile={isMobile} /> :
+      <p className="text-sm text-zinc-400" role="status">Loading contribution data…</p>}
+    {cache && status !== 'ready' && <p className="mt-3 text-xs text-zinc-400">Showing cached activity from {new Date(cache.savedAt).toLocaleDateString()}.</p>}
+  </>;
+}
+
+type CalendarProps = { data: Activity[]; isMobile: boolean };
+
+// Keep the grid stable as the highlighted day changes.
+const Grid = memo(({ data, isMobile }: CalendarProps) => (
+    <ActivityCalendar data={data} colorScheme="dark" theme={theme}
       blockSize={isMobile ? 16 : 14} blockMargin={isMobile ? 5 : 4} fontSize={isMobile ? 13 : 12}
       labels={{totalCount: '{{count}} contributions in the last year'}} className="github-activity-calendar w-full text-zinc-400" />
-    {cache && status !== 'ready' && <p className="mt-3 text-xs text-zinc-400">Showing cached activity from {new Date(cache.savedAt).toLocaleDateString()}.</p>}
+));
+
+function CalendarExplorer({data, isMobile}: CalendarProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(data.length - 1);
+  const [active, setActive] = useState(false);
+  function selectDay(event: PointerEvent) {
+    const date = (event.target as Element).getAttribute('data-date');
+    if (!date) return;
+    const next = data.findIndex(item => item.date === date);
+    if (next !== -1) { setIndex(next); setActive(true); }
+  }
+  const current = Math.min(index, data.length - 1);
+  const day = data[current];
+  const date = new Date(day.date + 'T00:00:00').toLocaleDateString('en-GB', {dateStyle:'medium'});
+  const label = date + ' · ' + day.count + (day.count === 1 ? ' contribution' : ' contributions');
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !active) return;
+    const cell = el.querySelector('[data-date="' + day.date + '"]');
+    cell?.setAttribute('data-selected', '');
+    if (el === document.activeElement) cell?.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
+    return () => cell?.removeAttribute('data-selected');
+  }, [day, active]);
+  return <>
+    <div ref={root} role="slider" tabIndex={0} aria-label="Contributions by date. Use arrow keys to browse days and weeks."
+      aria-valuemin={0} aria-valuemax={data.length - 1} aria-valuenow={current} aria-valuetext={label}
+      className="github-activity-scroll"
+      onFocus={() => setActive(true)} onBlur={() => setActive(false)}
+      onPointerMove={selectDay} onPointerDown={selectDay}
+      onPointerLeave={event => { if (event.pointerType === 'mouse' && document.activeElement !== event.currentTarget) setActive(false); }}
+      onKeyDown={event => {
+        const steps: Record<string,number> = {ArrowLeft:-7, ArrowRight:7, ArrowDown:1, ArrowUp:-1, Home:-data.length, End:data.length};
+        if (!(event.key in steps)) return;
+        event.preventDefault();
+        setIndex(Math.max(0, Math.min(data.length - 1, current + steps[event.key])));
+      }}>
+      <Grid data={data} isMobile={isMobile} />
+    </div>
+    <p className="mt-3 text-xs text-blue-200">{active ? label : 'Select a day to see contributions.'}</p>
   </>;
 }

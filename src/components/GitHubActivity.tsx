@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+import { reveal } from './reveal';
 import { memo, useEffect, useState, useRef, lazy, Suspense } from "react";
 const ContributionCalendar = lazy(() => import("./ContributionCalendar"));
 import { ExternalLink, Github } from "lucide-react";
@@ -41,15 +43,12 @@ export const GitHubActivity = memo(() => {
           </h2>
         </div>
 
-        <div className="w-full glass-card rounded-[2rem] border-zinc-800/50 p-4 sm:p-6 lg:p-8">
+        <motion.div {...reveal()} className="w-full glass-card rounded-[2rem] border-zinc-800/50 p-4 sm:p-6 lg:p-8">
           <div className="flex flex-col gap-6 2xl:flex-row 2xl:items-stretch">
-            <a
-              href="https://github.com/maneeq166"
-              target="_blank"
-              rel="noopener noreferrer"
+            <div
               className="min-w-0 flex-1 overflow-hidden rounded-2xl border border-zinc-800/70 bg-zinc-950/35 p-5 sm:p-7 lg:p-8 transition-colors hover:bg-zinc-950/50 group/card"
             >
-              <div className="mb-6 flex items-center justify-between gap-4">
+              <a href="https://github.com/maneeq166" target="_blank" rel="noopener noreferrer" className="mb-6 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/70 text-zinc-100">
                     <Github className="h-5 w-5" />
@@ -64,20 +63,20 @@ export const GitHubActivity = memo(() => {
                   </div>
                 </div>
                 <ExternalLink className="h-4 w-4 shrink-0 text-blue-300 group-hover/card:text-blue-200 transition-colors" />
-              </div>
+              </a>
 
-              <div ref={calendarRef} className="github-activity-scroll w-full min-h-[160px]">
+              <div ref={calendarRef} className="w-full min-h-[160px]">
                 {showCalendar ? <Suspense fallback={<p className="text-sm text-zinc-400">Loading contribution data…</p>}><ContributionCalendar isMobile={isMobile} /></Suspense>
                   : <p className="text-sm text-zinc-400">View recent GitHub activity.</p>}
               </div>
-            </a>
+            </div>
 
             <div className="grid gap-4 sm:grid-cols-2 2xl:w-52 2xl:shrink-0 2xl:grid-cols-1">
               <a
                 href="https://github.com/maneeq166"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-32 flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950/35 p-5 transition-all hover:border-blue-500/40 hover:bg-zinc-900/70"
+                className="activity-card group flex min-h-32 flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950/35 p-5 transition-all hover:border-blue-500/40 hover:bg-zinc-900/70"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-400">
@@ -95,24 +94,20 @@ export const GitHubActivity = memo(() => {
                 href="https://wakatime.com/@aneeq"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-32 flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950/35 p-5 transition-all hover:border-blue-500/40 hover:bg-zinc-900/70"
+                className="activity-card group flex min-h-32 flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950/35 p-5 transition-all hover:border-blue-500/40 hover:bg-zinc-900/70"
               >
-                <div className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-400">
-                  WakaTime
+                <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-zinc-400">
+                  WakaTime <img src={wakatimeLogo} className="size-4 brightness-0 invert opacity-75" alt="" />
                 </div>
 
                 <div className="mt-6 flex items-center justify-between gap-4 text-zinc-100">
                   <span>View Statistics</span>
-                  <img
-                    src={wakatimeLogo}
-                    alt=""
-                    className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
+                  <ExternalLink className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

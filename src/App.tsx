@@ -65,10 +65,10 @@ function ScrollHandler() {
       const id = hash.replace('#', '');
       const element = document.getElementById(id);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: 'auto' });
       }
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, [pathname, hash]);
 
@@ -93,7 +93,7 @@ function BackToTop() {
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.5 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })}
           className="fixed bottom-8 left-8 z-[100] w-12 h-12 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded-full flex items-center justify-center hover:text-white hover:border-zinc-700 transition-all shadow-2xl"
           aria-label="Scroll to top"
         >
@@ -114,9 +114,10 @@ function AnimatedRoutes() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+        transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
       >
         <Suspense fallback={<PageLoader />}>
+          <ScrollHandler />
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<ProjectsPage />} />
@@ -140,7 +141,6 @@ function AppContent() {
   return (
     <>
       <PageMetadata />
-      <ScrollHandler />
       <CustomCursor />
       {!isProject && <Navbar />}
       <main><AnimatedRoutes /></main>

@@ -15,7 +15,7 @@ export interface Project {
   image: string;
   github?: string;
   githubBackend?: string;
-  imageAlt?: string;
+  diagramPreview?: boolean;
   demo?: string;
   features: string[];
   architecture: string;
@@ -52,7 +52,7 @@ export const PROJECTS: Project[] = [
     tags: ["Python", "FastAPI", "LangChain", "FAISS", "SQLite", "Streamlit"],
     image: documentSummaryImg,
     github: "https://github.com/maneeq166/document-summary-chat-assistant",
-    imageAlt: "Document architecture: uploads flow through extraction and chunking to summaries and FAISS retrieval; chat uses retrieval and SQLite history.",
+    diagramPreview: true,
     features: [
       "PDF, DOCX and image processing with OCR",
       "Multi-length summaries and key-point extraction",
@@ -69,7 +69,7 @@ export const PROJECTS: Project[] = [
     summary: "The agent combines document search with MCP tools for order and shipment lookups.",
     tags: ["Python", "FastAPI", "BM25", "MCP", "RAG", "Vector Search"],
     image: retailSupportImg,
-    imageAlt: "High-level retail architecture: user question enters the agent, which uses knowledge retrieval and operational tools to produce a grounded response.",
+    diagramPreview: true,
     features: [
       "Keyword and semantic retrieval",
       "Product and policy-grounded answers",

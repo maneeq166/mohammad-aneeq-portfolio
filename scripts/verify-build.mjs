@@ -16,6 +16,13 @@ for (const path of paths) {
   assert(title && !seenTitles.has(title), path + ' title');
   assert(description && !seenDescriptions.has(description), path + ' description');
   seenTitles.add(title); seenDescriptions.add(description);
+  if (path.startsWith('/projects/')) {
+    assert(html.includes('class="architecture"'), path + ' architecture diagram');
+    assert.equal((html.match(/class="flow-stop"/g) || []).length, 6, path + ' diagram steps');
+    const transcript = html.match(/<details class="flow-text">([\s\S]*?)<\/details>/)?.[1] || '';
+    assert.equal((transcript.match(/<ol>/g) || []).length, 3, path + ' workflow count');
+    assert.equal((transcript.match(/<li>/g) || []).length, 18, path + ' workflow descriptions');
+  }
   const json = JSON.parse(html.match(/id="structured-data">([\s\S]*?)<\/script>/)[1]);
   assert.deepEqual(json, getStructuredData(path));
   assert(html.includes('<main>') && /<h[1-3][ >]/.test(html), path + ' prerender');

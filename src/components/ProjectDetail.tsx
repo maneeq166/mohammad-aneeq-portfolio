@@ -1,6 +1,7 @@
 import { PortfolioFooter } from './PortfolioFooter';
 import { memo, useEffect, useRef, useCallback } from 'react';
 import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
+import { Architecture } from './Architecture';
 import { TechMark } from './TechMark';
 import { enterProject } from './ProjectLink';
 import { reveal } from './reveal';
@@ -81,23 +82,15 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 py-20 space-y-16">
+      <div className="max-w-4xl mx-auto px-6 pt-12 pb-20 space-y-16">
         {/* Header Section */}
         <div className="space-y-8">
           <h1 ref={heading} tabIndex={-1} className="outline-none text-4xl sm:text-5xl md:text-7xl font-serif italic font-normal text-zinc-100 tracking-tight text-balance">
             {project.title}
           </h1>
           
-          <div ref={image} className="origin-top-left aspect-video rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800/50 shadow-2xl">
-            <img
-              src={project.image}
-              alt={project.imageAlt || project.title}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
+          <div key={project.id} ref={image} className="origin-top-left">
+            <Architecture project={project} />
           </div>
         </div>
 
@@ -142,9 +135,9 @@ export const ProjectDetail = memo(({ project, onClose }: { project: Project; onC
           </ul>
         </section>
 
-        {/* Development Section */}
+        {/* Implementation summary */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-medium text-blue-200">Architecture</h2>
+          <h2 className="text-2xl font-medium text-blue-200">Implementation</h2>
           <p className="text-lg text-zinc-400 leading-relaxed font-light">
             {project.architecture}
           </p>
